@@ -451,5 +451,32 @@ document.addEventListener('DOMContentLoaded', () => {
     const reply = matchClaraReply(text);
     setTimeout(() => appendMessage(reply, 'bot'), 220);
   });
+
+  // 7. Subtle Weighted Scroll-Reveal (Respecting prefers-reduced-motion)
+  const prefersReduced =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealTargets = document.querySelectorAll(
+    '.pillar-card, .gallery-card, .cinema-trio-card, .process-grid .feature-box, .of-cr-compact-bar'
+  );
+  if (!prefersReduced && 'IntersectionObserver' in window && revealTargets.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+    );
+    revealTargets.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top > window.innerHeight * 0.95) {
+        el.classList.add('of-reveal');
+        observer.observe(el);
+      }
+    });
+  }
 });
 

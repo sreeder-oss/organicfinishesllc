@@ -317,7 +317,7 @@ a {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: all 0.22s ease;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
   border: 1.5px solid var(--brand-plum);
   text-align: center;
 }
@@ -774,7 +774,7 @@ a {
   text-transform: uppercase;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .filter-btn:hover,
@@ -2417,7 +2417,7 @@ select.form-control {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
 .of-cr-paint-pill:hover,
@@ -2788,7 +2788,7 @@ select.form-control {
   font-size: 0.64rem;
   padding: 0.24rem 0.52rem;
   cursor: pointer;
-  transition: all 0.16s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
 
 .of-cr-sys-chip:hover,
@@ -2866,7 +2866,7 @@ select.form-control {
   font-size: 0.68rem;
   padding: 0.34rem 0.65rem;
   cursor: pointer;
-  transition: all 0.16s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
 
 .of-cr-filter-btn:hover {
@@ -3211,6 +3211,115 @@ select.form-control {
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   ACCESSIBILITY, MONOGRAPH RHYTHM, 4-STEP PROCESS & REDUCED MOTION
+   ========================================================================== */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 2000;
+  background-color: var(--brand-navy);
+  color: var(--brand-cream);
+  border: 2px solid var(--brand-leaf);
+  padding: 0.65rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: top 0.18s ease;
+}
+
+.skip-link:focus-visible {
+  top: 0.75rem;
+  outline: none;
+}
+
+.heading-xl,
+.heading-lg,
+.heading-md {
+  text-wrap: balance;
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: 90px;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+.clara-panel,
+.clara-messages,
+.lightbox-backdrop,
+.of-cr-swatch-scroll {
+  overscroll-behavior: contain;
+}
+
+/* Tighter editorial monograph pacing on desktop */
+@media (min-width: 960px) {
+  .section {
+    padding: 4.5rem 0;
+  }
+}
+
+/* 4-Step Studio Commission Process Grid */
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 1080px) {
+  .process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Subtle weighted scroll-reveal for plates and process cards */
+.of-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.of-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .of-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 
 
 
