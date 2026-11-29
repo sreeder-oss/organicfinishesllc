@@ -69,7 +69,9 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
-  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
   max-width: 100%;
 }
 
@@ -79,7 +81,7 @@ body {
   color: var(--text-primary);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
   width: 100%;
 }
@@ -3067,5 +3069,148 @@ select.form-control {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* ==========================================================================
+   iOS & ANDROID MOBILE POLISH (SAFE AREAS, NO AUTO-ZOOM, STACKED TABLES)
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* Prevent iOS Safari from auto-zooming when focusing inputs, selects, or Clara chat */
+  input,
+  select,
+  textarea,
+  .form-control,
+  .of-cr-paint-input,
+  .of-cr-paint-select,
+  .of-cr-swatch-search,
+  .clara-input {
+    font-size: 16px !important;
+  }
+
+  /* Compact top utility bar so hero sits cleanly above the fold on iOS/Android */
+  .utility-bar {
+    padding: 0.45rem 0;
+    font-size: 0.64rem;
+  }
+
+  .utility-bar-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+
+  .utility-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.9rem;
+    width: 100%;
+  }
+
+  /* Responsive stacked cards for .spec-table (eliminates horizontal overflow on microcement.html) */
+  .spec-table-wrap {
+    overflow-x: visible;
+    border: none;
+    background: transparent;
+  }
+
+  .spec-table,
+  .spec-table tbody,
+  .spec-table tr,
+  .spec-table td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .spec-table thead {
+    display: none;
+  }
+
+  .spec-table tr {
+    background-color: var(--bg-card);
+    border: 1px solid rgba(26, 35, 50, 0.24);
+    border-left: 3px solid var(--brand-leaf);
+    margin-bottom: 1rem;
+    padding: 0.85rem 1rem;
+  }
+
+  .spec-table td {
+    padding: 0.42rem 0;
+    border: none;
+    border-bottom: 1px solid rgba(26, 35, 50, 0.1);
+    text-align: left;
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  .spec-table td:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .spec-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brand-sage-dark);
+    margin-bottom: 0.16rem;
+  }
+
+  /* Ensure long email addresses and buttons never push viewport width */
+  .contact-info-value,
+  .utility-links a,
+  .of-cr-matcher-controls,
+  .of-cr-paint-input,
+  .of-cr-paint-select {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .of-cr-matcher-card {
+    padding: 1rem;
+  }
+
+  .of-cr-compact-bar {
+    padding: 0.85rem 1rem;
+  }
+
+  /* Extra bottom padding on mobile footer so Ask Clara button never blocks footer links */
+  .contact-section {
+    padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* iOS safe-area support for Clara launcher & chat panel */
+  .clara-launcher {
+    bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px));
+    right: max(0.85rem, env(safe-area-inset-right, 0px));
+  }
+
+  .clara-panel {
+    bottom: calc(4.2rem + env(safe-area-inset-bottom, 0px));
+    max-height: calc(100dvh - 5.5rem - env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 520px) {
+  /* Keep top bar ultra-clean on small phones */
+  .utility-bar-inner > div:first-child {
+    font-size: 0.58rem;
+    letter-spacing: 0.04em;
+    opacity: 0.82;
+  }
+
+  .hero {
+    padding-top: 2.25rem;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+}
+
 
 
