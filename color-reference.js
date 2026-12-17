@@ -1601,7 +1601,7 @@
     'Microcement': {
       short: 'Microcement',
       csi: '09 97 23',
-      summary: '2–3 mm mesh-reinforced monolithic mineral overlay for floors, curbless showers, vanities & walls.'
+      summary: '1/16"–1/8" mesh-reinforced monolithic mineral overlay for floors, curbless showers, vanities & walls.'
     },
     'Tadelakt': {
       short: 'Tadelakt',
@@ -1817,7 +1817,7 @@
     'Microcement': {
       src: 'images/microcement-countertop-macro.jpg',
       darkSrc: 'images/flue-fireplace-troweled.jpg',
-      alt: 'Seamless 2–3 mm hand-troweled microcement surface by Organic Finishes LLC',
+      alt: 'Seamless 1/16"–1/8" hand-troweled microcement surface by Organic Finishes LLC',
       caption: 'MICROCEMENT // REAL PROJECT PHOTOGRAPH'
     },
     'Tadelakt': {

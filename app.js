@@ -234,7 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       keywords: ['tile', 'over tile', 'existing tile', 'demolition', 'demo', 'rip out'],
       reply:
-        'Yes—at just 2–3 mm thick, our microcement system bonds directly over structurally sound ceramic or porcelain tile using diamond prep, an adhesion primer, fiberglass reinforcement mesh, waterproofing, and multi-coat mineral layers.'
+        'Yes—at just 1/16"–1/8" thick, our microcement system bonds directly over structurally sound ceramic or porcelain tile using diamond prep, an adhesion primer, fiberglass reinforcement mesh, waterproofing, and multi-coat mineral layers.'
     },
     {
       keywords: ['tadelakt', 'shower', 'wet', 'bathroom', 'curbless', 'floor', 'waterproof'],
