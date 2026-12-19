@@ -282,9 +282,14 @@ document.addEventListener('DOMContentLoaded', () => {
         'We do not quote pricing through chat, as every surface depends on finish system, substrate condition, and scope. Projects require a <strong>50% deposit</strong> to reserve scheduling and begin custom color sample boards. Call or text <a href="tel:4058160750">405-816-0750</a> or email <a href="mailto:contact@organicfinishesllc.org">contact@organicfinishesllc.org</a> to discuss your project.'
     },
     {
+      keywords: ['background', 'training', 'trained', 'experience', 'pedigree', 'montana', 'big sky', 'bozeman', 'meridian', 'new age', 'history', 'about'],
+      reply:
+        'Principal Artisan <strong>Shawn Reeder</strong> trained in traditional <strong>Tadelakt</strong> with <strong>New Age Artisans</strong> in <strong>Big Sky, Montana</strong>, including work supporting luxury residential estates and the <strong>Meridian Boutique</strong> in <strong>Bozeman</strong>. Today he brings that same artisan mineral-finish discipline to seamless microcement bathroom walls, waterproof showers, and architectural lime and plaster finishes across Oklahoma and the region.'
+    },
+    {
       keywords: ['contact', 'call', 'text', 'phone', 'email', 'shawn', 'book', 'schedule', 'consultation', 'hello', 'hi'],
       reply:
-        'You can reach Shawn directly by call or text at <a href="tel:4058160750">405-816-0750</a>, email <a href="mailto:contact@organicfinishesllc.org">contact@organicfinishesllc.org</a>, or use the <a href="#contact">project inquiry form</a> on this page.'
+        'You can reach Shawn directly by call or text at <a href="tel:4058160750">405-816-0750</a>, email <a href="mailto:contact@organicfinishesllc.org">contact@organicfinishesllc.org</a>, Instagram <a href="https://www.instagram.com/organic.finishes" target="_blank" rel="noopener">@organic.finishes</a>, or use the <a href="#direct-cta">direct inquiry section</a> on this page.'
     }
   ];
 

@@ -3320,6 +3320,141 @@ textarea {
   }
 }
 
+/* ==========================================================================
+   HERO PEDIGREE CALLOUT & LOW-FRICTION DESIGNER/BUILDER CTA BAND
+   ========================================================================== */
+.hero-pedigree {
+  margin-top: 1.35rem;
+  max-width: 600px;
+  padding: 0.9rem 1.1rem;
+  background-color: rgba(244, 241, 234, 0.78);
+  border: 1px solid rgba(26, 35, 50, 0.14);
+  border-left: 3px solid var(--brand-leaf);
+}
 
+.hero-pedigree-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--brand-forest);
+  margin-bottom: 0.4rem;
+}
 
+.hero-pedigree p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
 
+.direct-cta-band {
+  padding: 0 0 4.5rem;
+}
+
+.direct-cta-card {
+  background-color: var(--brand-navy);
+  color: var(--brand-cream);
+  border: 1px solid rgba(232, 227, 214, 0.16);
+  border-top: 3px solid var(--brand-leaf);
+  padding: 2.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.direct-cta-card .eyebrow {
+  color: var(--brand-leaf);
+}
+
+.direct-cta-card .heading-lg {
+  color: var(--brand-cream);
+}
+
+.direct-cta-card .lead {
+  color: rgba(232, 227, 214, 0.84);
+  font-size: 0.96rem;
+}
+
+.direct-cta-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.direct-cta-primary {
+  width: 100%;
+  background-color: var(--brand-leaf);
+  border-color: var(--brand-leaf);
+  color: #ffffff;
+  text-align: center;
+}
+
+.direct-cta-primary:hover {
+  background-color: var(--brand-forest);
+  border-color: var(--brand-forest);
+  color: #ffffff;
+}
+
+.direct-cta-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.direct-cta-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.75rem 0.85rem;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(232, 227, 214, 0.18);
+  color: var(--brand-cream);
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  min-width: 0;
+}
+
+.direct-cta-link:hover {
+  border-color: var(--brand-leaf);
+  background-color: rgba(73, 163, 61, 0.12);
+}
+
+.direct-cta-link-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand-leaf);
+}
+
+.direct-cta-link-value {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--brand-cream);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 960px) {
+  .direct-cta-card {
+    grid-template-columns: 1fr;
+    padding: 1.85rem;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .direct-cta-band {
+    padding: 0 0 3rem;
+  }
+
+  .direct-cta-card {
+    padding: 1.35rem;
+  }
+
+  .direct-cta-links {
+    grid-template-columns: 1fr;
+  }
+}
