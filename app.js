@@ -483,5 +483,22 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // Lazy-play Cinema video only when scrolled into view (prevents eager 4.9MB MP4 fetch on initial load)
+  const cinemaVideo = document.querySelector('.cinema-video');
+  if (cinemaVideo && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const vidObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            cinemaVideo.play().catch(() => {});
+            vidObserver.unobserve(cinemaVideo);
+          }
+        });
+      },
+      { rootMargin: '120px 0px' }
+    );
+    vidObserver.observe(cinemaVideo);
+  }
 });
 

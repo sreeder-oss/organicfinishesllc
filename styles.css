@@ -5,7 +5,7 @@
    #46794e (Deep Forest Sage)   | #5a5a36 (Moss Olive)
    Typography: DM Serif Display + Open Sans + IBM Plex Mono
    ========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+/* Google Fonts loaded in parallel via <link> in HTML <head> to eliminate @import waterfall */
 
 :root {
   /* Official Organic Finishes Brand Board Palette */
