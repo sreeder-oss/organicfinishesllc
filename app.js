@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 4. Daniel Blue Style Full-Screen Architectural Image Lightbox (with accessible focus management)
-  const zoomableImages = document.querySelectorAll('.hero-img-main, .pillar-img-wrap img, .gallery-img-box img, .spec-deck-img-wrap img, .cinema-card-img, .service-photo-img');
+  const zoomableImages = document.querySelectorAll('.hero-img-main, .pillar-img-wrap img, .gallery-img-box img, .spec-deck-img-wrap img, .cinema-card-img, .service-photo-img, .onsite-thumb img, .dispatch-img-wrap img');
   if (zoomableImages.length > 0) {
     const backdrop = document.createElement('div');
     backdrop.className = 'lightbox-backdrop';

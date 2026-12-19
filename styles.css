@@ -3458,3 +3458,207 @@ textarea {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   ON SITE NOW STRIP & FIELD DISPATCH (BENTONVILLE, AR)
+   ========================================================================== */
+.onsite-band {
+  padding: 2.75rem 0 0;
+}
+
+.onsite-card {
+  background-color: var(--bg-card);
+  border: 1px solid rgba(26, 35, 50, 0.16);
+  border-left: 3px solid var(--brand-leaf);
+  padding: 1.75rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: center;
+}
+
+.onsite-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--brand-forest);
+  background-color: rgba(73, 163, 61, 0.11);
+  border: 1px solid rgba(73, 163, 61, 0.3);
+  padding: 0.28rem 0.65rem;
+}
+
+.onsite-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--brand-leaf);
+  flex-shrink: 0;
+}
+
+.onsite-summary {
+  margin: 0.6rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.onsite-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.onsite-thumb {
+  margin: 0;
+  background-color: var(--brand-navy);
+  border: 1px solid rgba(26, 35, 50, 0.16);
+  overflow: hidden;
+}
+
+.onsite-thumb img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+}
+
+.onsite-thumb figcaption {
+  padding: 0.4rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: var(--brand-cream);
+  text-align: center;
+}
+
+.dispatch-card {
+  background-color: var(--bg-card);
+  border: 1px solid rgba(26, 35, 50, 0.16);
+  border-top: 3px solid var(--brand-leaf);
+  padding: 2.25rem;
+}
+
+.dispatch-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.7fr);
+  gap: 1.75rem;
+  align-items: start;
+  padding-bottom: 1.75rem;
+  border-bottom: var(--rule-hairline);
+}
+
+.dispatch-meta {
+  background-color: rgba(26, 35, 50, 0.04);
+  border: 1px solid rgba(26, 35, 50, 0.12);
+  padding: 1rem 1.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.75;
+  color: var(--text-primary);
+}
+
+.dispatch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.dispatch-step {
+  background-color: #ffffff;
+  border: 1px solid rgba(26, 35, 50, 0.12);
+  display: flex;
+  flex-direction: column;
+}
+
+.dispatch-img-wrap img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+}
+
+.dispatch-step-body {
+  padding: 1rem;
+}
+
+.dispatch-step-num {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--brand-forest);
+  margin-bottom: 0.35rem;
+}
+
+.dispatch-step-body h3 {
+  font-size: 1.05rem;
+  margin: 0 0 0.45rem;
+  color: var(--brand-navy);
+}
+
+.dispatch-step-body p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.dispatch-footer {
+  margin-top: 1.75rem;
+  padding-top: 1.35rem;
+  border-top: var(--rule-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.dispatch-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+@media (max-width: 1080px) {
+  .onsite-card,
+  .dispatch-header {
+    grid-template-columns: 1fr;
+  }
+
+  .dispatch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .onsite-card,
+  .dispatch-card {
+    padding: 1.25rem;
+  }
+
+  .onsite-thumbs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .onsite-thumb figcaption {
+    font-size: 0.52rem;
+    padding: 0.3rem 0.25rem;
+  }
+
+  .dispatch-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
