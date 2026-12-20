@@ -1,0 +1,12 @@
+{
+  "issues": [
+    {
+      "id": "WM-001",
+      "surface": "waterproof-membranes.html",
+      "viewport": "Desktop (1440x900) & iOS (390x844)",
+      "severity": "high",
+      "description": "Embedded .site-header, .brand-name, and .header-cta rules in waterproof-membranes.html overrode styles.css dark navy header with a light cream background, causing low-contrast white nav text.",
+      "status": "resolved"
+    }
+  ]
+}
