@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Systems Science Library | Microcement, Lime Carbonation &amp; Tadelakt — Organic Finishes LLC</title>
+  <meta name="description" content="Interactive mineral surface engineering library: Lime Plaster Carbonation &amp; Vapor Breathability, Microcement Over Tile Flex Stack, Moroccan Tadelakt Soap Saponification, and Room Surface Area Calculator." />
+  <link rel="canonical" href="https://organicfinishesllc.org/systems.html" />
+  <meta name="theme-color" content="#1a2332" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Scoped Systems Science Library Styles (Official OF Brand Tokens) */
+    .sys-jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+    .sys-jump-link {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.48rem 0.85rem;
+      border: 1px solid rgba(26, 35, 50, 0.18);
+      background: #faf9f6;
+      color: var(--brand-navy);
+      text-decoration: none;
+      border-radius: 4px;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .sys-jump-link:hover {
+      background: var(--brand-navy);
+      color: #faf9f6;
+      border-color: var(--brand-navy);
+    }
+
+    .sys-lab-card {
+      background: #ffffff;
+      border: 1px solid rgba(26, 35, 50, 0.14);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(26, 35, 50, 0.04);
+    }
+    .sys-lab-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.9rem 1.25rem;
+      background: #f3f1ed;
+      border-bottom: 1px solid rgba(26, 35, 50, 0.12);
+    }
+    .sys-lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .sys-tab {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.6rem 1.05rem;
+      border: 1px solid rgba(26, 35, 50, 0.18);
+      background: #faf9f6;
+      color: var(--brand-navy);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .sys-tab.is-active {
+      background: var(--brand-navy);
+      color: #faf9f6;
+      border-color: var(--brand-navy);
+    }
+    .sys-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      background: rgba(73, 163, 61, 0.14);
+      color: var(--brand-forest);
+    }
+    .sys-canvas-wrap {
+      position: relative;
+      width: 100%;
+      background: #f6f4ef;
+    }
+    #ofSystemsStage {
+      display: block;
+      width: 100%;
+      height: 370px;
+      cursor: crosshair;
+    }
+    .sys-inspector {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.65rem 1.15rem;
+      background: #f3f1ed;
+      border-top: 1px solid rgba(26, 35, 50, 0.12);
+      font-size: 0.82rem;
+      color: #4a5568;
+    }
+    .sys-controls {
+      padding: 1.15rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+      border-top: 1px solid rgba(26, 35, 50, 0.12);
+      background: #ffffff;
+    }
+    .sys-controls.is-hidden {
+      display: none;
+    }
+    .sys-ctrl-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .sys-ctrl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--brand-navy);
+    }
+    .sys-ctrl-val {
+      font-family: var(--font-mono);
+      color: var(--brand-forest);
+      font-weight: 600;
+    }
+    .sys-ctrl-group input[type="range"] {
+      width: 100%;
+      accent-color: #49a33d;
+      cursor: pointer;
+    }
+    .sys-ctrl-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: #4a5568;
+    }
+    .sys-btn-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+    .sys-toggle-btn {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.55rem 0.75rem;
+      border-radius: 4px;
+      border: 1px solid rgba(26, 35, 50, 0.18);
+      background: #f3f1ed;
+      color: var(--brand-navy);
+      cursor: pointer;
+      min-height: 40px;
+    }
+    .sys-toggle-btn.is-green { background: #49a33d; border-color: #49a33d; color: #fff; }
+    .sys-toggle-btn.is-forest { background: #46794e; border-color: #46794e; color: #fff; }
+    .sys-toggle-btn.is-navy { background: #1a2332; border-color: #1a2332; color: #fff; }
+    .sys-toggle-btn.is-danger { background: #9b2c2c; border-color: #9b2c2c; color: #fff; }
+    .sys-toggle-btn.is-warn { background: #975a16; border-color: #975a16; color: #fff; }
+    .sys-readout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      padding: 0.8rem 1.15rem;
+      background: #f3f1ed;
+      border-top: 1px solid rgba(26, 35, 50, 0.12);
+      font-size: 0.8rem;
+    }
+    .sys-readout-mono {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--brand-navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tadelakt Step Grid */
+    .tadelakt-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .tadelakt-step-btn {
+      text-align: left;
+      padding: 0.9rem 1rem;
+      background: #faf9f6;
+      border: 1px solid rgba(26, 35, 50, 0.14);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .tadelakt-step-btn.is-active {
+      background: #1a2332;
+      color: #faf9f6;
+      border-color: #1a2332;
+    }
+    .tadelakt-step-btn .step-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #46794e;
+      margin-bottom: 0.25rem;
+    }
+    .tadelakt-step-btn.is-active .step-kicker {
+      color: #7ee06f;
+    }
+    .tadelakt-step-btn .step-name {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+    }
+    .tadelakt-detail {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 1.75rem;
+      align-items: center;
+      padding: 1.5rem;
+      background: #ffffff;
+      border: 1px solid rgba(26, 35, 50, 0.14);
+      border-radius: 8px;
+    }
+
+    /* Room Blueprint Estimator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+      gap: 1.75rem;
+      align-items: start;
+    }
+    .calc-card {
+      background: #ffffff;
+      border: 1px solid rgba(26, 35, 50, 0.14);
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+    .calc-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.95rem;
+    }
+    .calc-field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #4a5568;
+      margin-bottom: 0.3rem;
+    }
+    .calc-field input,
+    .calc-field select {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid rgba(26, 35, 50, 0.22);
+      border-radius: 4px;
+      background: #faf9f6;
+      color: var(--brand-navy);
+      font-size: 1rem;
+      min-height: 44px;
+    }
+    .calc-kpi-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .calc-kpi {
+      background: #f3f1ed;
+      border: 1px solid rgba(26, 35, 50, 0.12);
+      border-radius: 6px;
+      padding: 0.9rem 1rem;
+    }
+    .calc-kpi-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #4a5568;
+    }
+    .calc-kpi-val {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      color: var(--brand-navy);
+      line-height: 1.15;
+      margin-top: 0.2rem;
+    }
+    .calc-status-box {
+      padding: 0.9rem 1rem;
+      border-radius: 6px;
+      border-left: 3px solid #49a33d;
+      background: rgba(73, 163, 61, 0.09);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--brand-navy);
+    }
+    .calc-status-box.is-warn {
+      border-left-color: #b7791f;
+      background: rgba(217, 164, 65, 0.14);
+    }
+
+    @media (max-width: 960px) {
+      .sys-controls,
+      .tadelakt-steps,
+      .tadelakt-detail,
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .calc-fields,
+      .calc-kpi-row {
+        grid-template-columns: 1fr;
+      }
+      #ofSystemsStage {
+        height: 320px;
+      }
+    }
+  </style>
+</head>
+<body class="mineral-surface">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Utility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-bar-inner">
+      <div>SAND SPRINGS &amp; TULSA, OK • OK, NW AR, KS, MO &amp; TX • NATIONWIDE COMMISSIONS</div>
+      <div class="utility-links">
+        <a href="tel:4058160750">TEL: 405-816-0750</a>
+        <a href="mailto:contact@organicfinishesllc.org">CONTACT@ORGANICFINISHESLLC.ORG</a>
+        <a href="https://www.instagram.com/organic.finishes" target="_blank" rel="noopener">IG: @ORGANIC.FINISHES</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-eyebrow">EST. 2012 // ARCHITECTURAL SURFACE PRACTICE</span>
+        <span class="brand-name">ORGANIC FINISHES</span>
+      </a>
+
+      <button id="mobile-menu-toggle" class="mobile-menu-btn" aria-expanded="false">Index [+]</button>
+
+      <ul id="primary-nav-menu" class="nav-menu">
+        <li><a href="index.html" class="nav-link">00. Home</a></li>
+        <li><a href="systems.html" class="nav-link active">01. Systems</a></li>
+        <li><a href="microcement.html" class="nav-link">02. Microcement</a></li>
+        <li><a href="portfolio.html" class="nav-link">03. Works</a></li>
+        <li><a href="blog.html" class="nav-link">04. Field Notes</a></li>
+        <li><a href="faq.html" class="nav-link">05. FAQ</a></li>
+        <li><a href="index.html#color-reference" class="nav-link">06. Colors</a></li>
+      </ul>
+
+      <div class="header-cta">
+        <a href="index.html#direct-cta" class="btn btn-primary btn-sm">Inquire</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero" style="padding: 3rem 0;">
+      <div class="container">
+        <span class="eyebrow">01.0 // MATERIAL ENGINEERING &amp; SCIENCE LIBRARY</span>
+        <h1 class="heading-xl" style="max-width: 820px;">Systems We <em>Engineer</em></h1>
+        <p class="lead" style="margin-top: 0.9rem; max-width: 740px;">
+          Built for architects, interior designers, builders, and curious clients. Explore the cure chemistry, flex mechanics, soap saponification, and substrate prep behind every Organic Finishes surface—kept off the homepage so phones stay fast.
+        </p>
+        <nav class="sys-jump-bar" aria-label="Jump to interactive module">
+          <a href="#lime-carbonation" class="sys-jump-link">Fig 3 · Lime Carbonation</a>
+          <a href="#microcement-stack" class="sys-jump-link">Fig 4 · Microcement Stack</a>
+          <a href="#tadelakt-system" class="sys-jump-link">Fig 2 · Tadelakt Soap &amp; Stone</a>
+          <a href="#blueprint-tool" class="sys-jump-link">Room Surface Area Tool</a>
+          <a href="waterproof-membranes.html" class="sys-jump-link">7-Layer Shower Cutaway →</a>
+          <a href="services.html" class="sys-jump-link">CSI Div 09 Specs →</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CANVAS LAB: Fig 3 (Lime Carbonation) & Fig 4 (Microcement Wet-Room Stack) -->
+    <section id="lime-carbonation" class="section section-travertine">
+      <div id="microcement-stack" class="container">
+        <div class="section-header-Row" style="margin-bottom: 1.25rem;">
+          <div>
+            <span class="eyebrow">INTERACTIVE LAB // CHEMISTRY &amp; FLEX MECHANICS</span>
+            <h2 class="heading-lg">Lime Carbonation &amp; Microcement Stack</h2>
+          </div>
+          <button id="sysBtnPlay" type="button" class="btn btn-outline btn-sm" style="min-height: 40px;">Pause Simulation</button>
+        </div>
+
+        <div class="sys-lab-tabs" role="tablist" aria-label="Choose Interactive System">
+          <button id="sysTabLime" type="button" class="sys-tab is-active" role="tab" aria-selected="true">
+            Fig 3 · Lime Carbonation &amp; Cure
+          </button>
+          <button id="sysTabMicro" type="button" class="sys-tab" role="tab" aria-selected="false">
+            Fig 4 · Microcement Over Tile Stack
+          </button>
+        </div>
+
+        <div class="sys-lab-card">
+          <div class="sys-lab-top">
+            <span id="sysFigBadge" class="sys-badge">Fig 3</span>
+            <h3 id="sysFigTitle" style="margin: 0; font-family: var(--font-serif); font-size: 1.25rem; color: var(--brand-navy);">
+              Lime Plaster Carbonation &amp; Vapor Breathability
+            </h3>
+          </div>
+
+          <div class="sys-canvas-wrap">
+            <canvas id="ofSystemsStage" aria-label="Interactive mineral cure and microcement flex diagram"></canvas>
+            <div class="sys-inspector">
+              <span id="sysInspectorText">Hover or tap any layer on the diagram to inspect the chemistry &amp; structure.</span>
+              <span style="font-family: var(--font-mono); font-size: 0.7rem;">Space = Pause</span>
+            </div>
+          </div>
+
+          <!-- Controls: Fig 3 (Lime Carbonation) -->
+          <div id="sysControlsLime" class="sys-controls">
+            <div class="sys-ctrl-group">
+              <div class="sys-ctrl-row">
+                <label for="sysCureDays">Cure Time (Days)</label>
+                <span id="sysCureDaysVal" class="sys-ctrl-val">14 days</span>
+              </div>
+              <input id="sysCureDays" type="range" min="1" max="28" step="1" value="14" />
+              <div class="sys-ctrl-scale">
+                <span>Day 1 (Soft)</span>
+                <span>Day 28 (Stone)</span>
+              </div>
+            </div>
+
+            <div class="sys-ctrl-group">
+              <div class="sys-ctrl-row">
+                <label for="sysHumidity">Ambient Humidity</label>
+                <span id="sysHumidityVal" class="sys-ctrl-val">55% RH</span>
+              </div>
+              <input id="sysHumidity" type="range" min="20" max="90" step="1" value="55" />
+              <div class="sys-ctrl-scale">
+                <span>20% Too Dry</span>
+                <span>55% Ideal</span>
+                <span>90% Slow</span>
+              </div>
+            </div>
+
+            <div class="sys-ctrl-group">
+              <div class="sys-ctrl-row"><span>Surface Topcoat Type</span></div>
+              <div class="sys-btn-pair">
+                <button id="sysBtnBreathable" type="button" class="sys-toggle-btn is-green">Breathable Lime</button>
+                <button id="sysBtnAcrylic" type="button" class="sys-toggle-btn">Acrylic Film</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls: Fig 4 (Microcement Over Tile Stack) -->
+          <div id="sysControlsMicro" class="sys-controls is-hidden">
+            <div class="sys-ctrl-group">
+              <div class="sys-ctrl-row">
+                <label for="sysFlexStress">Substrate Micro-Flex</label>
+                <span id="sysFlexStressVal" class="sys-ctrl-val">35%</span>
+              </div>
+              <input id="sysFlexStress" type="range" min="0" max="100" step="1" value="35" />
+              <div class="sys-ctrl-scale">
+                <span>Static Slab</span>
+                <span>Active Movement</span>
+              </div>
+            </div>
+
+            <div class="sys-ctrl-group">
+              <div class="sys-ctrl-row"><span>Reinforcement &amp; Sealer</span></div>
+              <div class="sys-btn-pair">
+                <button id="sysBtnMesh" type="button" class="sys-toggle-btn is-forest">Mesh: ON</button>
+                <button id="sysBtnSealer" type="button" class="sys-toggle-btn is-green">2K Sealer: ON</button>
+              </div>
+            </div>
+
+            <div class="sys-ctrl-group">
+              <div class="sys-ctrl-row"><span>Wet-Room Splash Test</span></div>
+              <button id="sysBtnShower" type="button" class="sys-toggle-btn is-navy" style="width: 100%;">Shower Spray: ON</button>
+            </div>
+          </div>
+
+          <div class="sys-readout">
+            <span id="sysHintLeft" style="color: #4a5568;">Slide Cure Days or toggle Acrylic Film to see why lime must breathe to become limestone.</span>
+            <span id="sysLiveReadout" class="sys-readout-mono">Limestone Cure: 64% · Vapor Flow: Open</span>
+          </div>
+        </div>
+
+        <details style="margin-top: 1rem; background: #fff; border: 1px solid rgba(26,35,50,0.12); border-radius: 6px; padding: 0.85rem 1.15rem; font-size: 0.84rem; color: #4a5568;">
+          <summary style="cursor: pointer; font-weight: 600; color: var(--brand-navy);">Chemistry, System Specs &amp; What Is Simplified</summary>
+          <p style="margin-top: 0.65rem;">
+            <strong style="color: var(--brand-navy);">Lime Carbonation (Fig 3):</strong> Slaked lime plaster (Ca(OH)₂) cures by absorbing atmospheric CO₂ and releasing water vapor (H₂O), recrystallizing into solid calcium carbonate limestone (CaCO₃). Sealing uncured lime with acrylic paint traps vapor and blocks CO₂, causing blistering and chalking.
+          </p>
+          <p style="margin-top: 0.5rem;">
+            <strong style="color: var(--brand-navy);">Microcement Multi-Layer System (Fig 4):</strong> Architectural microcement builds a seamless <strong>1/16"–1/8"</strong> wet-room envelope by pairing a quartz bonding primer, alkali-resistant fiberglass mesh embedded in the base coat, two fine finish coats, and a 2K polyurethane sealer—over a dedicated liquid waterproof membrane in showers.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- FIG 2: Moroccan Tadelakt Soap & Trowel Saponification -->
+    <section id="tadelakt-system" class="section">
+      <div class="container">
+        <div class="section-header" style="max-width: 780px; margin-bottom: 1.5rem;">
+          <span class="eyebrow">FIG 02 // WATERPROOF HYDRAULIC LIME</span>
+          <h2 class="heading-lg">Moroccan Tadelakt: <em>Stone Compression &amp; Olive-Oil Soap</em></h2>
+          <p class="lead" style="margin-top: 0.5rem;">
+            Trained in traditional Tadelakt with New Age Artisans in Big Sky, Montana. Tap each stage below to see how lime, stone compression, and black olive-oil soap bond into a hydrophobic wet-space skin.
+          </p>
+        </div>
+
+        <div class="tadelakt-steps" role="tablist" aria-label="Tadelakt Process Stages">
+          <button type="button" class="tadelakt-step-btn is-active" data-tad-step="0">
+            <div class="step-kicker">STAGE 01</div>
+            <div class="step-name">Hydraulic Lime Base</div>
+          </button>
+          <button type="button" class="tadelakt-step-btn" data-tad-step="1">
+            <div class="step-kicker">STAGE 02</div>
+            <div class="step-name">Dalaka River Stone</div>
+          </button>
+          <button type="button" class="tadelakt-step-btn" data-tad-step="2">
+            <div class="step-kicker">STAGE 03</div>
+            <div class="step-name">Olive-Oil Soap Reaction</div>
+          </button>
+          <button type="button" class="tadelakt-step-btn" data-tad-step="3">
+            <div class="step-kicker">STAGE 04</div>
+            <div class="step-name">Hydrophobic Skin</div>
+          </button>
+        </div>
+
+        <div class="tadelakt-detail">
+          <div>
+            <div id="tadKicker" class="mono-tag" style="color: var(--brand-forest); margin-bottom: 0.35rem;">STAGE 01 // SUBSTRATE &amp; BODY</div>
+            <h3 id="tadTitle" class="heading-md" style="margin-bottom: 0.65rem;">Natural Hydraulic Lime &amp; Fine Aggregate</h3>
+            <p id="tadBody" style="font-size: 0.95rem; line-height: 1.65; color: #4a5568; margin-bottom: 1rem;">
+              Applied wet-on-wet over properly primed and self-taped waterproof wet-area backer board, natural hydraulic lime builds an alkaline, mineral-dense plaster body with rounded architectural corners and zero grout lines.
+            </p>
+            <div id="tadSpec" style="font-family: var(--font-mono); font-size: 0.78rem; padding: 0.7rem 0.9rem; background: #f3f1ed; border-left: 3px solid var(--brand-leaf); color: var(--brand-navy);">
+              THICKNESS: ~1/8"–3/16" // SUBSTRATE: Level 4 + Waterproofed Wet Board
+            </div>
+          </div>
+          <div style="border: 1px solid rgba(26,35,50,0.14); border-radius: 6px; overflow: hidden; background: #1a2332;">
+            <img id="tadImg" src="images/tadelakt-soap-bonding.jpg" alt="Moroccan Tadelakt olive-oil soap saponification bonding diagram" style="width: 100%; height: auto; display: block;" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIGHTWEIGHT ROOM SURFACE AREA & PREP ESTIMATOR (Imperial Units, No Pricing) -->
+    <section id="blueprint-tool" class="section section-travertine">
+      <div class="container">
+        <div class="section-header" style="max-width: 780px; margin-bottom: 1.5rem;">
+          <span class="eyebrow">FIELD PLANNING // IMPERIAL CALCULATOR</span>
+          <h2 class="heading-lg">Room Surface Area &amp; <em>Prep Scope</em> Tool</h2>
+          <p class="lead" style="margin-top: 0.5rem;">
+            Quickly check approximate square footage, solo-artisan capacity (1,200 sq ft ceiling), and recommended substrate prep before requesting a ballpark quote.
+          </p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-card">
+            <div class="calc-fields">
+              <div class="calc-field">
+                <label for="calcLen">Room Length (ft)</label>
+                <input id="calcLen" type="number" min="1" max="120" step="0.5" value="12" />
+              </div>
+              <div class="calc-field">
+                <label for="calcWid">Room Width (ft)</label>
+                <input id="calcWid" type="number" min="1" max="120" step="0.5" value="10" />
+              </div>
+              <div class="calc-field">
+                <label for="calcHgt">Ceiling Height (ft)</label>
+                <input id="calcHgt" type="number" min="6" max="28" step="0.5" value="9" />
+              </div>
+              <div class="calc-field">
+                <label for="calcOpen">Doors / Windows (sq ft)</label>
+                <input id="calcOpen" type="number" min="0" max="500" step="5" value="40" />
+              </div>
+              <div class="calc-field" style="grid-column: 1 / -1;">
+                <label for="calcScope">Include Ceiling Plane?</label>
+                <select id="calcScope">
+                  <option value="walls">Walls Only</option>
+                  <option value="walls_ceiling">Walls + Ceiling</option>
+                  <option value="shower">Wet-Area / Shower Walls (3-wall alcove)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-card">
+            <div class="calc-kpi-row">
+              <div class="calc-kpi">
+                <div class="calc-kpi-label">Net Surface Area</div>
+                <div id="calcSqFt" class="calc-kpi-val">356 sq ft</div>
+              </div>
+              <div class="calc-kpi">
+                <div class="calc-kpi-label">With 10% Waste Allowance</div>
+                <div id="calcWaste" class="calc-kpi-val">392 sq ft</div>
+              </div>
+            </div>
+            <div id="calcStatus" class="calc-status-box">
+              <strong>Solo Capacity Fit (≤ 1,200 sq ft):</strong> Fits Shawn Reeder's solo artisan workflow. Ideal prep baseline: <strong>Level 4 drywall</strong> (with self-taped joints on showers, hoods, and feature walls). Custom color sample boards are prepared after the <strong>50% deposit</strong>.
+            </div>
+            <div style="margin-top: 1.1rem; display: flex; flex-wrap: wrap; gap: 0.65rem;">
+              <a href="mailto:contact@organicfinishesllc.org?subject=Sample%20Board%20or%20Ballpark%20Quote" class="btn btn-primary btn-sm">Email This Scope to Shawn →</a>
+              <a href="tel:4058160750" class="btn btn-outline btn-sm">Call / Text: 405-816-0750</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer id="contact" class="contact-section">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <div>© 2026 ORGANIC FINISHES LLC // 405-816-0750 // CONTACT@ORGANICFINISHESLLC.ORG</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 1.5rem;">
+          <a href="index.html">00. Home</a>
+          <a href="systems.html">01. Systems</a>
+          <a href="microcement.html">02. Microcement</a>
+          <a href="portfolio.html">03. Works</a>
+          <a href="blog.html">04. Field Notes</a>
+          <a href="faq.html">05. FAQ</a>
+          <a href="services.html">CSI Specs</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // === Interactive Canvas Lab: Fig 3 (Lime Carbonation) & Fig 4 (Microcement Stack) ===
+      const canvas = document.getElementById('ofSystemsStage');
+      const ctx = canvas.getContext('2d');
+      const inspectorText = document.getElementById('sysInspectorText');
+      const liveReadout = document.getElementById('sysLiveReadout');
+      const hintLeft = document.getElementById('sysHintLeft');
+      const figBadge = document.getElementById('sysFigBadge');
+      const figTitle = document.getElementById('sysFigTitle');
+
+      const tabLime = document.getElementById('sysTabLime');
+      const tabMicro = document.getElementById('sysTabMicro');
+      const controlsLime = document.getElementById('sysControlsLime');
+      const controlsMicro = document.getElementById('sysControlsMicro');
+
+      const cureDaysEl = document.getElementById('sysCureDays');
+      const cureDaysVal = document.getElementById('sysCureDaysVal');
+      const humidityEl = document.getElementById('sysHumidity');
+      const humidityVal = document.getElementById('sysHumidityVal');
+      const btnBreathable = document.getElementById('sysBtnBreathable');
+      const btnAcrylic = document.getElementById('sysBtnAcrylic');
+
+      const flexStressEl = document.getElementById('sysFlexStress');
+      const flexStressVal = document.getElementById('sysFlexStressVal');
+      const btnMesh = document.getElementById('sysBtnMesh');
+      const btnSealer = document.getElementById('sysBtnSealer');
+      const btnShower = document.getElementById('sysBtnShower');
+      const btnPlay = document.getElementById('sysBtnPlay');
+
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const state = {
+        mode: window.location.hash === '#microcement-stack' ? 'micro' : 'lime',
+        playing: !prefersReduced,
+        t: 0,
+        cureDays: 14,
+        humidity: 55,
+        acrylicSealed: false,
+        flexStress: 35,
+        meshOn: true,
+        sealerOn: true,
+        showerOn: true,
+        hoverY: -1
+      };
+
+      const sprayDrops = Array.from({ length: 12 }, (_, i) => ({
+        x: 0.08 + i * 0.075,
+        y: -0.05 - (i % 4) * 0.2,
+        vy: 0.34 + (i % 3) * 0.07,
+        r: 4.5 + (i % 2) * 1.5
+      }));
+
+      function computeLimeModel() {
+        const humFactor = Math.max(0.25, 1 - Math.abs(state.humidity - 55) / 55);
+        const rawProgress = Math.min(1, (state.cureDays / 28) * (0.45 + humFactor * 0.65));
+        const conversion = state.acrylicSealed
+          ? Math.round(Math.min(0.22, rawProgress * 0.3) * 100)
+          : Math.round(rawProgress * 100);
+        const vaporPressure = state.acrylicSealed
+          ? Math.round(40 + (state.humidity / 90) * 55)
+          : Math.round(8 + (1 - humFactor) * 15);
+        let status = 'Active Carbonation';
+        if (state.acrylicSealed) status = 'Blocked CO₂ · Blister Risk';
+        else if (conversion >= 85) status = 'Crystalline Limestone (CaCO₃)';
+        else if (state.humidity < 32) status = 'Too Dry — Mist to Aid Cure';
+        return { conversion, vaporPressure, status };
+      }
+
+      function computeMicroModel() {
+        const crackRisk = !state.meshOn && state.flexStress > 45;
+        const waterIngress = !state.sealerOn && state.showerOn;
+        let status = 'Seamless Waterproof Envelope';
+        if (crackRisk && waterIngress) status = 'Crack + Water Ingress Risk';
+        else if (crackRisk) status = 'Hairline Crack Risk (Add Mesh)';
+        else if (waterIngress) status = 'Porous Surface (Apply 2K Sealer)';
+        else if (!state.sealerOn) status = 'Unsealed Mineral Coat';
+        return { crackRisk, waterIngress, status };
+      }
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        const targetH = window.innerWidth <= 640 ? 320 : 370;
+        canvas.width = Math.max(300, Math.round(rect.width * dpr));
+        canvas.height = Math.round(targetH * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawLimeScene(w, h) {
+        const m = computeLimeModel();
+        const surfaceY = h * 0.44;
+        const wallH = h - surfaceY;
+        ctx.fillStyle = '#f6f4ef';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = '#e6dfd1';
+        ctx.fillRect(0, surfaceY, w, wallH);
+
+        const carbDepth = (m.conversion / 100) * (wallH - 18);
+        const carbGrad = ctx.createLinearGradient(0, surfaceY, 0, surfaceY + Math.max(12, carbDepth));
+        carbGrad.addColorStop(0, '#c7c1b2');
+        carbGrad.addColorStop(1, '#e6dfd1');
+        ctx.fillStyle = carbGrad;
+        ctx.fillRect(0, surfaceY, w, carbDepth);
+
+        const crystalCount = Math.round((m.conversion / 100) * 38);
+        ctx.strokeStyle = 'rgba(26,35,50,0.28)';
+        ctx.lineWidth = 1.2;
+        for (let i = 0; i < crystalCount; i++) {
+          const cx = ((i * 67 + 28) % (w - 40)) + 20;
+          const cy = surfaceY + 14 + ((i * 31) % Math.max(16, carbDepth - 12));
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - 6);
+          ctx.lineTo(cx + 6, cy);
+          ctx.lineTo(cx, cy + 6);
+          ctx.lineTo(cx - 6, cy);
+          ctx.closePath();
+          ctx.stroke();
+        }
+
+        if (state.acrylicSealed) {
+          const blisterAmp = (m.vaporPressure / 100) * 9;
+          ctx.fillStyle = 'rgba(155, 44, 44, 0.32)';
+          ctx.strokeStyle = '#9b2c2c';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(0, surfaceY);
+          for (let x = 0; x <= w; x += 12) {
+            const blister = Math.sin(x * 0.04 + state.t * 3) > 0.45 ? -blisterAmp * Math.abs(Math.sin(x * 0.04 + state.t * 3)) : 0;
+            ctx.lineTo(x, surfaceY - 4 + blister);
+          }
+          ctx.lineTo(w, surfaceY + 3);
+          ctx.lineTo(0, surfaceY + 3);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        for (let i = 0; i < 10; i++) {
+          const mx = ((i * 79 + 30) % (w - 40)) + 20;
+          const cycle = (state.t * 0.42 + i * 0.19) % 1;
+          const my = state.acrylicSealed
+            ? (cycle < 0.5 ? 28 + cycle * 2 * (surfaceY - 44) : surfaceY - 16 - (cycle - 0.5) * 2 * 45)
+            : (28 + cycle * (surfaceY + carbDepth * 0.65 - 28));
+          ctx.fillStyle = '#49a33d';
+          ctx.globalAlpha = 0.85;
+          ctx.beginPath();
+          ctx.arc(mx, my, 4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.font = '600 10px monospace';
+          ctx.fillText('CO₂', mx + 6, my + 3);
+        }
+
+        for (let i = 0; i < 8; i++) {
+          const vx = ((i * 97 + 55) % (w - 50)) + 25;
+          const cycle = (state.t * 0.36 + i * 0.23) % 1;
+          const vy = state.acrylicSealed
+            ? (surfaceY + 12 + Math.abs(Math.sin(state.t * 3.5 + i)) * 22)
+            : (h - 24 - cycle * (h - 52));
+          ctx.fillStyle = '#0284c7';
+          ctx.globalAlpha = 0.8;
+          ctx.beginPath();
+          ctx.arc(vx + Math.sin(state.t * 3 + i) * 4, vy, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.font = '600 10px monospace';
+          ctx.fillText('H₂O', vx + 7, vy + 3);
+        }
+        ctx.globalAlpha = 1;
+
+        ctx.font = '600 12px "Open Sans", sans-serif';
+        ctx.fillStyle = '#1a2332';
+        ctx.fillText('Ambient Air (' + state.humidity + '% RH) · CO₂ In / Vapor Out', 14, 24);
+        ctx.fillStyle = state.acrylicSealed ? '#9b2c2c' : '#46794e';
+        ctx.fillText(
+          state.acrylicSealed ? 'NON-BREATHABLE ACRYLIC FILM — CO₂ Blocked & Vapor Trapped' : 'Open Mineral Surface — Breathable Carbonation Active',
+          14, surfaceY - 14
+        );
+        ctx.fillStyle = '#1a2332';
+        ctx.fillText('Carbonated Limestone Layer (CaCO₃): ' + m.conversion + '%', 14, surfaceY + 26);
+        ctx.font = '12px monospace';
+        ctx.fillStyle = '#4a5568';
+        ctx.fillText('Ca(OH)₂ + CO₂ → CaCO₃ (Limestone) + H₂O ↑', 14, h - 14);
+
+        if (state.hoverY >= 0) {
+          if (state.hoverY < surfaceY - 12) {
+            inspectorText.textContent = 'Ambient Air: Atmospheric CO₂ feeds carbonation while moisture vapor escapes out of the mineral pores.';
+          } else if (state.hoverY <= surfaceY + 16) {
+            inspectorText.textContent = state.acrylicSealed
+              ? 'Acrylic Film Trap: Plastic paint blocks CO₂ from curing the lime and traps moisture vapor, causing blisters.'
+              : 'Mineral Interface: Breathable lime plaster lets CO₂ enter and H₂O escape with zero blistering.';
+          } else {
+            inspectorText.textContent = 'Lime Matrix: Over 28 days, soft slaked lime recrystallizes into hard, breathable calcium carbonate limestone (' + m.conversion + '% cured).';
+          }
+        }
+        liveReadout.textContent = 'Limestone Cure: ' + m.conversion + '% · Vapor Pressure: ' + m.vaporPressure + '% · ' + m.status;
+      }
+
+      function drawMicroScene(w, h, dt) {
+        const m = computeMicroModel();
+        ctx.fillStyle = '#f6f4ef';
+        ctx.fillRect(0, 0, w, h);
+
+        const flexAmp = (state.flexStress / 100) * 6 * Math.sin(state.t * 2.6);
+        const ySealer = 112;
+        const hSealer = state.sealerOn ? 14 : 0;
+        const yFinish = ySealer + hSealer;
+        const hFinish = 52;
+        const yBase = yFinish + hFinish;
+        const hBase = 64;
+        const yPrimer = yBase + hBase;
+        const hPrimer = 22;
+        const ySub = yPrimer + hPrimer;
+        const hSub = h - ySub;
+
+        function drawFlexBand(y0, bandH, fill, label, textColor) {
+          ctx.fillStyle = fill;
+          ctx.beginPath();
+          ctx.moveTo(0, y0);
+          ctx.quadraticCurveTo(w * 0.5, y0 + flexAmp, w, y0);
+          ctx.lineTo(w, y0 + bandH);
+          ctx.quadraticCurveTo(w * 0.5, y0 + bandH + flexAmp, 0, y0 + bandH);
+          ctx.closePath();
+          ctx.fill();
+          ctx.font = '600 12px "Open Sans", sans-serif';
+          ctx.fillStyle = textColor;
+          ctx.fillText(label, 14, y0 + Math.min(bandH - 5, 19));
+        }
+
+        drawFlexBand(ySub, hSub, '#cbd5e1', '5. Structural Substrate (Tile / Backer / Concrete)', '#1a2332');
+        drawFlexBand(yPrimer, hPrimer, '#46794e', '4. Quartz Bonding Primer', '#ffffff');
+        drawFlexBand(yBase, hBase, '#78716c', '3. Microcement Base Coat' + (state.meshOn ? ' + Fiberglass Mesh' : ' (NO MESH)'), '#ffffff');
+
+        if (state.meshOn) {
+          ctx.strokeStyle = '#d9a441';
+          ctx.lineWidth = 1.6;
+          const meshY = yBase + hBase * 0.58;
+          ctx.beginPath();
+          ctx.moveTo(0, meshY);
+          ctx.quadraticCurveTo(w * 0.5, meshY + flexAmp, w, meshY);
+          ctx.stroke();
+          for (let x = 18; x < w; x += 22) {
+            ctx.beginPath();
+            ctx.moveTo(x, meshY - 6 + flexAmp * 0.5);
+            ctx.lineTo(x + 8, meshY + 6 + flexAmp * 0.5);
+            ctx.stroke();
+          }
+        }
+
+        drawFlexBand(yFinish, hFinish, '#d6d3d1', '2. Microcement Finish Coats (1/16"–1/8" Seamless)', '#1a2332');
+
+        if (state.sealerOn) {
+          drawFlexBand(ySealer, hSealer, 'rgba(73, 163, 61, 0.45)', '', '#1a2332');
+          ctx.font = '600 12px "Open Sans", sans-serif';
+          ctx.fillStyle = '#46794e';
+          ctx.fillText('1. 2K Polyurethane Waterproof Sealer (Hydrophobic)', 14, ySealer - 8);
+        } else {
+          ctx.font = '600 12px "Open Sans", sans-serif';
+          ctx.fillStyle = '#9b2c2c';
+          ctx.fillText('No 2K Sealer Applied — Mineral Coat Exposed to Water', 14, yFinish - 8);
+        }
+
+        if (m.crackRisk) {
+          const cx = w * 0.52;
+          ctx.strokeStyle = '#9b2c2c';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(cx, ySub + 8);
+          ctx.lineTo(cx - 6, yBase + 25);
+          ctx.lineTo(cx + 5, yFinish + 22);
+          ctx.lineTo(cx - 3, yFinish + 2);
+          ctx.stroke();
+          ctx.font = '600 12px monospace';
+          ctx.fillStyle = '#9b2c2c';
+          ctx.fillText('FLEX CRACK', cx + 12, yFinish + 36);
+        }
+
+        if (state.showerOn) {
+          const topSurface = state.sealerOn ? ySealer : yFinish;
+          for (const d of sprayDrops) {
+            if (state.playing) {
+              d.y += d.vy * dt;
+              if (d.y * h > (state.sealerOn ? topSurface : yBase + 15)) {
+                d.y = -0.04 - Math.random() * 0.18;
+              }
+            }
+            const dx = d.x * w;
+            const dy = d.y * h;
+            if (dy < 0) continue;
+            ctx.fillStyle = '#2b8cbe';
+            ctx.globalAlpha = state.sealerOn && dy > topSurface - 14 ? 0.55 : 0.85;
+            ctx.beginPath();
+            ctx.arc(dx, dy, d.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+          if (!state.sealerOn) {
+            ctx.fillStyle = 'rgba(43, 140, 190, 0.25)';
+            ctx.fillRect(0, yFinish, w, 28);
+          }
+        }
+
+        ctx.font = '600 12px "Open Sans", sans-serif';
+        ctx.fillStyle = '#1a2332';
+        ctx.fillText('Wet-Room Envelope · Zero Grout Lines', 14, 24);
+
+        if (state.hoverY >= 0) {
+          if (state.hoverY < yFinish) {
+            inspectorText.textContent = state.sealerOn
+              ? '2K Polyurethane Sealer: Locks out shower water, soaps, and stains while preserving tactile mineral depth.'
+              : 'Unsealed Topcoat: Without a 2K sealer, shower water wicks directly into the cementitious finish.';
+          } else if (state.hoverY < yBase) {
+            inspectorText.textContent = 'Microcement Finish Coats: Two hand-troweled mineral layers creating a seamless 1/16"–1/8" architectural surface.';
+          } else if (state.hoverY < yPrimer) {
+            inspectorText.textContent = state.meshOn
+              ? 'Base Coat + Fiberglass Mesh: Alkali-resistant mesh absorbs substrate micro-movement to prevent hairline cracks.'
+              : 'Unreinforced Base Coat: Skipping fiberglass mesh leaves the finish vulnerable to substrate movement cracks.';
+          } else if (state.hoverY < ySub) {
+            inspectorText.textContent = 'Quartz Bonding Primer: Creates a high-grip mechanical bond over existing tile, backer board, or concrete.';
+          } else {
+            inspectorText.textContent = 'Substrate: Stable shower wall, floor slab, or countertop prepared and checked before priming.';
+          }
+        }
+        liveReadout.textContent = 'Flex: ' + state.flexStress + '% · Mesh: ' + (state.meshOn ? 'ON' : 'OFF') + ' · ' + m.status;
+      }
+
+      let lastTs = performance.now();
+      function frame(ts) {
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+        if (state.playing && !document.hidden) state.t += dt;
+        const rect = canvas.getBoundingClientRect();
+        const targetH = window.innerWidth <= 640 ? 320 : 370;
+        if (state.mode === 'lime') drawLimeScene(rect.width, targetH);
+        else drawMicroScene(rect.width, targetH, dt);
+        requestAnimationFrame(frame);
+      }
+
+      function syncUi() {
+        cureDaysVal.textContent = state.cureDays + ' days';
+        humidityVal.textContent = state.humidity + '% RH';
+        flexStressVal.textContent = state.flexStress + '%';
+        btnPlay.textContent = state.playing ? 'Pause Simulation' : 'Resume Simulation';
+
+        btnBreathable.classList.toggle('is-green', !state.acrylicSealed);
+        btnAcrylic.classList.toggle('is-danger', state.acrylicSealed);
+
+        btnMesh.textContent = state.meshOn ? 'Mesh: ON' : 'Mesh: OFF';
+        btnMesh.className = 'sys-toggle-btn ' + (state.meshOn ? 'is-forest' : 'is-warn');
+
+        btnSealer.textContent = state.sealerOn ? '2K Sealer: ON' : '2K Sealer: OFF';
+        btnSealer.className = 'sys-toggle-btn ' + (state.sealerOn ? 'is-green' : 'is-danger');
+
+        btnShower.textContent = state.showerOn ? 'Shower Spray: ON' : 'Shower Spray: OFF';
+        btnShower.className = 'sys-toggle-btn ' + (state.showerOn ? 'is-navy' : '');
+
+        if (state.mode === 'lime') {
+          figBadge.textContent = 'Fig 3';
+          figTitle.textContent = 'Lime Plaster Carbonation & Vapor Breathability';
+          hintLeft.textContent = 'Slide Cure Days or toggle Acrylic Film to see why lime must breathe to become limestone.';
+          controlsLime.classList.remove('is-hidden');
+          controlsMicro.classList.add('is-hidden');
+          tabLime.classList.add('is-active');
+          tabLime.setAttribute('aria-selected', 'true');
+          tabMicro.classList.remove('is-active');
+          tabMicro.setAttribute('aria-selected', 'false');
+        } else {
+          figBadge.textContent = 'Fig 4';
+          figTitle.textContent = 'Microcement Over Tile — Waterproof & Flex Stack';
+          hintLeft.textContent = 'Toggle Mesh & 2K Sealer under substrate flex and shower spray to inspect each layer.';
+          controlsLime.classList.add('is-hidden');
+          controlsMicro.classList.remove('is-hidden');
+          tabMicro.classList.add('is-active');
+          tabMicro.setAttribute('aria-selected', 'true');
+          tabLime.classList.remove('is-active');
+          tabLime.setAttribute('aria-selected', 'false');
+        }
+      }
+
+      tabLime.addEventListener('click', () => { state.mode = 'lime'; syncUi(); });
+      tabMicro.addEventListener('click', () => { state.mode = 'micro'; syncUi(); });
+      cureDaysEl.addEventListener('input', (e) => { state.cureDays = parseInt(e.target.value, 10); syncUi(); });
+      humidityEl.addEventListener('input', (e) => { state.humidity = parseInt(e.target.value, 10); syncUi(); });
+      btnBreathable.addEventListener('click', () => { state.acrylicSealed = false; syncUi(); });
+      btnAcrylic.addEventListener('click', () => { state.acrylicSealed = true; syncUi(); });
+      flexStressEl.addEventListener('input', (e) => { state.flexStress = parseInt(e.target.value, 10); syncUi(); });
+      btnMesh.addEventListener('click', () => { state.meshOn = !state.meshOn; syncUi(); });
+      btnSealer.addEventListener('click', () => { state.sealerOn = !state.sealerOn; syncUi(); });
+      btnShower.addEventListener('click', () => { state.showerOn = !state.showerOn; syncUi(); });
+      btnPlay.addEventListener('click', () => { state.playing = !state.playing; syncUi(); });
+
+      canvas.addEventListener('pointermove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        state.hoverY = e.clientY - rect.top;
+      });
+      canvas.addEventListener('pointerleave', () => {
+        state.hoverY = -1;
+        inspectorText.textContent = 'Hover or tap any layer on the diagram to inspect the chemistry & structure.';
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && !['INPUT', 'BUTTON', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+          e.preventDefault();
+          state.playing = !state.playing;
+          syncUi();
+        }
+      });
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      syncUi();
+      requestAnimationFrame(frame);
+
+      // === Fig 2: Moroccan Tadelakt Stage Switcher ===
+      const tadData = [
+        {
+          kicker: 'STAGE 01 // SUBSTRATE & BODY',
+          title: 'Natural Hydraulic Lime & Fine Aggregate',
+          body: 'Applied wet-on-wet over properly primed and self-taped waterproof wet-area backer board, natural hydraulic lime builds an alkaline, mineral-dense plaster body with rounded architectural corners and zero grout lines.',
+          spec: 'THICKNESS: ~1/8"–3/16" // SUBSTRATE: Level 4 + Waterproofed Wet Board',
+          img: 'images/tadelakt-soap-bonding.jpg'
+        },
+        {
+          kicker: 'STAGE 02 // MECHANICAL COMPRESSION',
+          title: 'Dalaka River-Stone Burnishing',
+          body: 'As the lime reaches a leather-hard set, smooth river stones (dalaka) are worked in tight circular strokes to mechanically flatten, tighten, and polish the mineral platelets—dramatically reducing surface porosity.',
+          spec: 'TOOLING: River-Stone Dalaka + Ground Stainless Burnishing Trowels',
+          img: 'images/tadelakt-spec-02-dalaka.jpg'
+        },
+        {
+          kicker: 'STAGE 03 // CHEMICAL SAPONIFICATION',
+          title: 'Black Olive-Oil Soap Reaction',
+          body: 'Natural potassium-based olive-oil soap is pressed into the fresh alkaline lime surface. The fatty acids react chemically with calcium hydroxide to form insoluble calcium stearate—water-repellent stone soap bonded inside the plaster.',
+          spec: 'REACTION: Alkaline Lime + Olive-Oil Soap → Hydrophobic Calcium Stearate',
+          img: 'images/tadelakt-spec-03-waterproof.jpg'
+        },
+        {
+          kicker: 'STAGE 04 // FINISHED WET-SPACE SKIN',
+          title: 'Breathable, Mold-Resistant Water Shedding',
+          body: 'Water beads off the burnished surface while trace vapor can still breathe. Its naturally high mineral pH resists mold and mildew without plastic paint films or grout lines. Clean routinely with pH-neutral soap.',
+          spec: 'CARE: Gentle pH-Neutral Soap Only · Zero Bleach or Harsh Acids',
+          img: 'images/tadelakt-detail.jpg'
+        }
+      ];
+
+      const tadBtns = document.querySelectorAll('.tadelakt-step-btn');
+      const tadKicker = document.getElementById('tadKicker');
+      const tadTitle = document.getElementById('tadTitle');
+      const tadBody = document.getElementById('tadBody');
+      const tadSpec = document.getElementById('tadSpec');
+      const tadImg = document.getElementById('tadImg');
+
+      tadBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.tadStep, 10);
+          const item = tadData[idx];
+          tadBtns.forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          tadKicker.textContent = item.kicker;
+          tadTitle.textContent = item.title;
+          tadBody.textContent = item.body;
+          tadSpec.textContent = item.spec;
+          tadImg.src = item.img;
+        });
+      });
+
+      // === Room Surface Area & Prep Estimator ===
+      const calcIds = ['calcLen', 'calcWid', 'calcHgt', 'calcOpen', 'calcScope'];
+      function updateCalc() {
+        const L = Math.max(0, parseFloat(document.getElementById('calcLen').value) || 0);
+        const W = Math.max(0, parseFloat(document.getElementById('calcWid').value) || 0);
+        const H = Math.max(0, parseFloat(document.getElementById('calcHgt').value) || 0);
+        const O = Math.max(0, parseFloat(document.getElementById('calcOpen').value) || 0);
+        const scope = document.getElementById('calcScope').value;
+
+        let raw = 0;
+        if (scope === 'walls') raw = 2 * (L + W) * H - O;
+        else if (scope === 'walls_ceiling') raw = 2 * (L + W) * H + (L * W) - O;
+        else raw = (L + 2 * W) * H - O; // 3-wall shower alcove
+
+        const net = Math.max(0, Math.round(raw));
+        const waste = Math.round(net * 1.1);
+        document.getElementById('calcSqFt').textContent = net.toLocaleString() + ' sq ft';
+        document.getElementById('calcWaste').textContent = waste.toLocaleString() + ' sq ft';
+
+        const box = document.getElementById('calcStatus');
+        if (net > 1200) {
+          box.classList.add('is-warn');
+          box.innerHTML = '<strong>Above Solo Capacity (&gt; 1,200 sq ft):</strong> Scopes above 1,200 sq ft require additional crew scheduling. Baseline prep: <strong>Level 4 drywall</strong>; custom sample boards are fabricated after the <strong>50% deposit</strong>.';
+        } else {
+          box.classList.remove('is-warn');
+          box.innerHTML = '<strong>Solo Capacity Fit (≤ 1,200 sq ft):</strong> Fits Shawn Reeder’s solo artisan workflow. Ideal prep baseline: <strong>Level 4 drywall</strong> (with self-taped joints on showers, hoods, and feature walls). Custom sample boards are prepared after the <strong>50% deposit</strong>.';
+        }
+      }
+      calcIds.forEach((id) => {
+        document.getElementById(id).addEventListener('input', updateCalc);
+        document.getElementById(id).addEventListener('change', updateCalc);
+      });
+      updateCalc();
+    })();
+  </script>
+  <script src="color-reference.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
