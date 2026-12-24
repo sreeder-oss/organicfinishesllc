@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Organic Finishes LLC ,  Interactive Plaster Chemistry &amp; Trowel Craft</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .font-serif-editorial {
+      font-family: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+    }
+    /* OF Brand Kit Themes */
+    body.theme-light {
+      background-color: #faf9f6;
+      color: #1a2332;
+      --of-bg: #faf9f6;
+      --of-surface: #f3f1ed;
+      --of-card: #ffffff;
+      --of-ink: #1a2332;
+      --of-muted: #4a5568;
+      --of-border: rgba(26, 35, 50, 0.14);
+      --of-green: #49a33d;
+      --of-forest: #46794e;
+      --of-olive: #5a5a36;
+      --of-canvas-bg: #f6f4ef;
+    }
+    body.theme-dark {
+      background-color: #111822;
+      color: #faf9f6;
+      --of-bg: #111822;
+      --of-surface: #1a2332;
+      --of-card: #161f2c;
+      --of-ink: #faf9f6;
+      --of-muted: #a8b3c4;
+      --of-border: rgba(250, 249, 246, 0.14);
+      --of-green: #58b84b;
+      --of-forest: #6ea877;
+      --of-olive: #a3a368;
+      --of-canvas-bg: #0f1620;
+    }
+    .of-card {
+      background: var(--of-card);
+      border: 1px solid var(--of-border);
+    }
+    .of-surface {
+      background: var(--of-surface);
+      border: 1px solid var(--of-border);
+    }
+    .of-muted { color: var(--of-muted); }
+    input[type="range"] {
+      accent-color: #49a33d;
+      cursor: pointer;
+    }
+    .ig-frame {
+      max-width: 410px !important;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+<body class="theme-light min-h-screen antialiased">
+  <div id="appShell" class="max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-6 transition-all duration-300">
+    <!-- Top Editorial Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b" style="border-color: var(--of-border);">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded flex items-center justify-center font-serif-editorial text-sm font-bold tracking-tight" style="background:#1a2332; color:#faf9f6;">
+          OF
+        </div>
+        <div>
+          <div class="font-serif-editorial text-base sm:text-lg leading-tight tracking-tight">Organic Finishes</div>
+          <div class="text-xs of-muted">Interactive Craft &amp; Mineral Chemistry</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnIgFrame" type="button" class="px-2.5 py-1.5 rounded text-xs font-medium of-surface hover:opacity-90 transition cursor-pointer" title="Toggle 9:16 vertical framing for Instagram Reels screen recording">
+          IG Reel View
+        </button>
+        <button id="btnTheme" type="button" class="px-2.5 py-1.5 rounded text-xs font-medium of-surface hover:opacity-90 transition cursor-pointer" title="Switch Light (Website) / Dark (IG / Deck) theme">
+          Dark Theme
+        </button>
+        <button id="btnPlay" type="button" class="px-2.5 py-1.5 rounded text-xs font-semibold text-white transition cursor-pointer" style="background:#46794e;" title="Pause or resume animation (Space)">
+          Pause
+        </button>
+      </div>
+    </header>
+
+    <!-- Figure Switcher Tabs -->
+    <div class="flex items-center gap-2 mb-4 overflow-x-auto whitespace-nowrap pb-1">
+      <button id="tabSoap" type="button" class="px-3.5 py-2 rounded text-xs sm:text-sm font-semibold transition cursor-pointer" style="background:#1a2332; color:#faf9f6;">
+        Fig 1 · Tadelakt + Olive Oil Soap
+      </button>
+      <button id="tabTrowel" type="button" class="px-3.5 py-2 rounded text-xs sm:text-sm font-medium of-surface transition cursor-pointer">
+        Fig 2 · Trowel Angle &amp; Burnishing
+      </button>
+    </div>
+
+    <!-- Main Anima-Style Framed Figure Card -->
+    <section class="of-card rounded-lg overflow-hidden shadow-sm">
+      <!-- Top Bar: Fig n (Left) + Short Title (Right) -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b" style="border-color: var(--of-border); background: var(--of-surface);">
+        <span id="figBadge" class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded" style="background: rgba(73,163,61,0.14); color: var(--of-forest);">
+          Fig 1
+        </span>
+        <h1 id="figTitle" class="font-serif-editorial text-base sm:text-xl tracking-tight m-0">
+          Tadelakt Lime + Olive Oil Soap Saponification
+        </h1>
+      </div>
+
+      <!-- Interactive Canvas Stage -->
+      <div class="relative w-full" style="background: var(--of-canvas-bg);">
+        <canvas id="stage" class="block w-full cursor-crosshair" style="height: 360px;"></canvas>
+
+        <!-- Hover / Tap One-Line Inspector Tooltip -->
+        <div id="inspectorBar" class="px-4 py-2 text-xs border-t flex items-center justify-between gap-2" style="border-color: var(--of-border); background: var(--of-surface);">
+          <span id="inspectorText" class="of-muted">
+            Hover or tap any layer on the diagram to inspect the chemistry &amp; physics.
+          </span>
+          <span class="hidden sm:inline text-xs font-mono of-muted shrink-0">Space = Pause</span>
+        </div>
+      </div>
+
+      <!-- Controls Panel: Fig 1 (Tadelakt Soap) -->
+      <div id="controlsSoap" class="p-4 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t" style="border-color: var(--of-border);">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <label for="soapCoats" class="font-semibold">Olive Oil Soap Coats</label>
+            <span id="soapCoatsVal" class="font-mono font-semibold" style="color: var(--of-forest);">2 coats</span>
+          </div>
+          <input id="soapCoats" type="range" min="0" max="3" step="0.1" value="2" class="w-full" />
+          <div class="flex justify-between text-xs of-muted">
+            <span>0 (Raw Lime)</span>
+            <span>3 (Saturated)</span>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <label for="stoneBurnish" class="font-semibold">Stone Burnish Compression</label>
+            <span id="stoneBurnishVal" class="font-mono font-semibold" style="color: var(--of-forest);">80%</span>
+          </div>
+          <input id="stoneBurnish" type="range" min="0" max="100" step="1" value="80" class="w-full" />
+          <div class="flex justify-between text-xs of-muted">
+            <span>Open Pores</span>
+            <span>Tightly Closed</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col justify-between gap-2">
+          <span class="text-xs font-semibold">Live Water Drop Test</span>
+          <div class="flex items-center gap-2">
+            <button id="btnWaterToggle" type="button" class="flex-1 px-3 py-2 rounded text-xs font-semibold text-white transition cursor-pointer" style="background:#49a33d;">
+              Water Drops: ON
+            </button>
+            <button id="btnPresetRaw" type="button" class="px-2.5 py-2 rounded text-xs font-medium of-surface cursor-pointer" title="Reset to unsoaped raw lime">
+              Raw
+            </button>
+            <button id="btnPresetSealed" type="button" class="px-2.5 py-2 rounded text-xs font-medium of-surface cursor-pointer" title="Set to fully burnished waterproof Tadelakt">
+              Sealed
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls Panel: Fig 2 (Trowel Mechanics) -->
+      <div id="controlsTrowel" class="hidden p-4 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t" style="border-color: var(--of-border);">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <label for="bladeAngle" class="font-semibold">Trowel Blade Angle</label>
+            <span id="bladeAngleVal" class="font-mono font-semibold" style="color: var(--of-forest);">35°</span>
+          </div>
+          <input id="bladeAngle" type="range" min="10" max="60" step="1" value="35" class="w-full" />
+          <div class="flex justify-between text-xs of-muted">
+            <span>15° Lay-On</span>
+            <span>35° Burnish</span>
+            <span>60° Steep</span>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <label for="handPressure" class="font-semibold">Hand Pressure</label>
+            <span id="handPressureVal" class="font-mono font-semibold" style="color: var(--of-forest);">75%</span>
+          </div>
+          <input id="handPressure" type="range" min="10" max="100" step="1" value="75" class="w-full" />
+          <div class="flex justify-between text-xs of-muted">
+            <span>Feather Light</span>
+            <span>Heavy Compress</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col justify-between gap-2">
+          <span class="text-xs font-semibold">Plaster Set Stage</span>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button data-stage="wet" type="button" class="stage-btn px-2 py-2 rounded text-xs font-medium of-surface cursor-pointer">Wet</button>
+            <button data-stage="leather" type="button" class="stage-btn px-2 py-2 rounded text-xs font-semibold text-white cursor-pointer" style="background:#46794e;">Leather</button>
+            <button data-stage="dry" type="button" class="stage-btn px-2 py-2 rounded text-xs font-medium of-surface cursor-pointer">Too Dry</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Readout Bar (Interaction Hint Left + Live Model Readout Right) -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-t text-xs" style="border-color: var(--of-border); background: var(--of-surface);">
+        <span id="hintLeft" class="of-muted">
+          Drag sliders to watch $\text{Ca(OH)}_2$ + olive oil soap form a waterproof barrier.
+        </span>
+        <span id="liveReadout" class="font-mono font-semibold tabular-nums">
+          Contact Angle: 108° · Pore Closure: 89% · Hydrophobic
+        </span>
+      </div>
+    </section>
+
+    <!-- Credibility & Craft Notes Footer (Anima Standard) -->
+    <details class="mt-4 of-card rounded-lg px-4 py-3 text-xs">
+      <summary class="font-semibold cursor-pointer select-none flex items-center justify-between">
+        <span>Chemistry, Craft Notes &amp; What Is Simplified</span>
+        <span class="of-muted font-normal">Expand</span>
+      </summary>
+      <div class="mt-3 space-y-2 of-muted leading-relaxed">
+        <p>
+          <strong style="color: var(--of-ink);">Tadelakt Saponification (Fig 1):</strong>
+          Traditional Moroccan Tadelakt is a slaked hydraulic lime plaster ($\text{Ca(OH)}_2$). Polishing with a smooth river stone mechanically closes surface pores; applying black olive oil soap triggers saponification, binding fatty acids with free calcium ions to form insoluble, water-repellent <strong>calcium stearate</strong> crystals while keeping the mineral wall vapor-permeable.
+        </p>
+        <p>
+          <strong style="color: var(--of-ink);">Trowel Burnishing Mechanics (Fig 2):</strong>
+          Low angles (15° to 22°) lay wet lime plaster smoothly without dragging aggregate. As the coat reaches leather-hard set, raising a flexible stainless Japanese/Venetian trowel to 30° to 45° with firm pressure aligns microscopic calcite platelets to create depth and mirror sheen. Angles above ~50° or working a dry wall cause blade chatter or dark steel burnishing marks.
+        </p>
+        <p>
+          <strong style="color: var(--of-ink);">What is simplified:</strong>
+          Molecular scale, pore geometry, and droplet contact angles are stylized for visual clarity. Real job-site cure times depend on ambient humidity, substrate suction, and mineral system (e.g., Romabio, Vasari, Meoded).
+        </p>
+      </div>
+    </details>
+
+    <!-- Official Organic Finishes LLC Attribution -->
+    <footer class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs of-muted px-1">
+      <span>Organic Finishes LLC · Architectural Plaster &amp; Microcement</span>
+      <span class="font-mono">organicfinishesllc.org · @organic.finishes</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('stage');
+      const ctx = canvas.getContext('2d');
+      const inspectorText = document.getElementById('inspectorText');
+      const liveReadout = document.getElementById('liveReadout');
+      const hintLeft = document.getElementById('hintLeft');
+      const figBadge = document.getElementById('figBadge');
+      const figTitle = document.getElementById('figTitle');
+
+      const tabSoap = document.getElementById('tabSoap');
+      const tabTrowel = document.getElementById('tabTrowel');
+      const controlsSoap = document.getElementById('controlsSoap');
+      const controlsTrowel = document.getElementById('controlsTrowel');
+
+      const soapCoatsEl = document.getElementById('soapCoats');
+      const soapCoatsVal = document.getElementById('soapCoatsVal');
+      const stoneBurnishEl = document.getElementById('stoneBurnish');
+      const stoneBurnishVal = document.getElementById('stoneBurnishVal');
+      const btnWaterToggle = document.getElementById('btnWaterToggle');
+      const btnPresetRaw = document.getElementById('btnPresetRaw');
+      const btnPresetSealed = document.getElementById('btnPresetSealed');
+
+      const bladeAngleEl = document.getElementById('bladeAngle');
+      const bladeAngleVal = document.getElementById('bladeAngleVal');
+      const handPressureEl = document.getElementById('handPressure');
+      const handPressureVal = document.getElementById('handPressureVal');
+      const stageBtns = document.querySelectorAll('.stage-btn');
+
+      const btnPlay = document.getElementById('btnPlay');
+      const btnTheme = document.getElementById('btnTheme');
+      const btnIgFrame = document.getElementById('btnIgFrame');
+      const appShell = document.getElementById('appShell');
+
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const state = {
+        mode: 'soap', // 'soap' | 'trowel'
+        theme: 'light', // 'light' | 'dark'
+        igMode: false,
+        playing: !prefersReduced,
+        t: 0,
+        // Fig 1 model params
+        soapCoats: 2.0,
+        burnish: 80,
+        waterOn: true,
+        // Fig 2 model params
+        angle: 35,
+        pressure: 75,
+        stage: 'leather', // 'wet' | 'leather' | 'dry'
+        // Hover
+        hoverX: -1,
+        hoverY: -1,
+      };
+
+      // Water droplets for Fig 1
+      const drops = Array.from({ length: 7 }, (_, i) => ({
+        x: 0.14 + i * 0.12,
+        y: -0.15 - (i % 3) * 0.28,
+        vy: 0.22 + (i % 3) * 0.05,
+        r: 7 + (i % 2) * 2,
+        phase: 'fall', // 'fall' | 'landed' | 'soak' | 'roll'
+        age: 0,
+        vx: (i % 2 === 0 ? 1 : -1) * 0.12,
+      }));
+
+      // Pure Chemistry Model ,  Fig 1
+      function computeSoapModel() {
+        const soapNorm = Math.min(1, state.soapCoats / 3);
+        const burnishNorm = state.burnish / 100;
+        const poreClosure = Math.round((burnishNorm * 0.65 + soapNorm * 0.35) * 100);
+        const stearateCoverage = Math.min(1, soapNorm * 0.8 + soapNorm * burnishNorm * 0.25);
+        // Contact angle: ~24 deg on raw open lime -> ~116 deg on fully burnished & soaped Tadelakt
+        const contactAngle = Math.round(24 + stearateCoverage * 74 + burnishNorm * 18);
+        let status = 'Absorbing (Porous)';
+        if (contactAngle >= 95) status = 'Hydrophobic Beading';
+        else if (contactAngle >= 65) status = 'Semi-Repellent';
+        return { soapNorm, burnishNorm, poreClosure, stearateCoverage, contactAngle, status };
+      }
+
+      // Pure Trowel Physics Model ,  Fig 2
+      function computeTrowelModel() {
+        const a = state.angle;
+        const p = state.pressure;
+        const st = state.stage;
+        let zone = 'Optimal';
+        let sheen = 0;
+        let chatter = 0;
+        let burnMarks = 0;
+
+        if (st === 'wet') {
+          if (a <= 24) {
+            zone = 'Optimal Lay-On (Smooth Spread)';
+            sheen = 18 + p * 0.15;
+          } else if (a <= 38) {
+            zone = 'Slight Drag ,  Lower Angle to 15° to 22°';
+            sheen = 12;
+            chatter = 0.25;
+          } else {
+            zone = 'Scraping Wet Coat ,  Too Steep';
+            sheen = 5;
+            chatter = 0.7;
+          }
+        } else if (st === 'leather') {
+          if (a < 24) {
+            zone = 'Light Smoothing (Low Compression)';
+            sheen = 35 + p * 0.25;
+          } else if (a <= 46) {
+            zone = 'Sweet Spot · Mirror Burnish';
+            sheen = Math.min(98, 52 + p * 0.48);
+          } else {
+            zone = 'Chatter Risk ,  Ease Blade Below 45°';
+            sheen = 60;
+            chatter = Math.min(1, (a - 45) / 15);
+            burnMarks = p > 70 ? 0.5 : 0.2;
+          }
+        } else {
+          // dry
+          if (a > 40 || p > 60) {
+            zone = 'Warning: Steel Burn Marks & Chatter';
+            sheen = 45;
+            chatter = 0.85;
+            burnMarks = 0.9;
+          } else {
+            zone = 'Too Dry ,  Mist Lightly Before Polish';
+            sheen = 30;
+            chatter = 0.35;
+            burnMarks = 0.3;
+          }
+        }
+        return {
+          zone,
+          sheen: Math.round(sheen),
+          chatter,
+          burnMarks,
+        };
+      }
+
+      function palette() {
+        const dark = state.theme === 'dark';
+        return {
+          bg: dark ? '#0f1620' : '#f6f4ef',
+          ink: dark ? '#faf9f6' : '#1a2332',
+          muted: dark ? '#9aa8bc' : '#4a5568',
+          limeTop: dark ? '#5b564a' : '#dfd8c8',
+          limeDeep: dark ? '#3f3b32' : '#c9c0ad',
+          pore: dark ? '#1d1b17' : '#8d8370',
+          stearate: dark ? '#a8b865' : '#6f7c3b',
+          soapMolecule: '#49a33d',
+          water: dark ? '#5bc0eb' : '#2b8cbe',
+          waterHighlight: '#ffffff',
+          steel: dark ? '#cbd5e1' : '#94a3b8',
+          steelEdge: dark ? '#f8fafc' : '#334155',
+          handle: '#7c5333',
+          warn: '#d97706',
+          danger: '#dc2626',
+          good: '#49a33d',
+          grid: dark ? 'rgba(250,249,246,0.06)' : 'rgba(26,35,50,0.06)',
+        };
+      }
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = Math.max(300, Math.round(rect.width * dpr));
+        canvas.height = Math.round(360 * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawSoapScene(w, h, dt) {
+        const p = palette();
+        const m = computeSoapModel();
+        const surfaceY = h * 0.56;
+
+        // Subtle architectural grid
+        ctx.fillStyle = p.bg;
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = p.grid;
+        ctx.lineWidth = 1;
+        for (let x = 24; x < w; x += 36) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, surfaceY); ctx.stroke();
+        }
+
+        // Plaster cross-section body (Ca(OH)2 lime matrix)
+        const grad = ctx.createLinearGradient(0, surfaceY, 0, h);
+        grad.addColorStop(0, p.limeTop);
+        grad.addColorStop(1, p.limeDeep);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, surfaceY, w, h - surfaceY);
+
+        // Mineral pores (shrink & tighten as stone burnish increases)
+        const poreScale = 1 - m.burnishNorm * 0.78;
+        ctx.fillStyle = p.pore;
+        for (let i = 0; i < 18; i++) {
+          const px = (i + 0.5) * (w / 18);
+          const py = surfaceY + 18 + ((i * 29) % 58);
+          const rx = Math.max(1.4, (7.5 + (i % 3) * 2.5) * poreScale);
+          const ry = Math.max(1.2, (5.5 + (i % 2) * 2) * poreScale);
+          ctx.globalAlpha = 0.25 + (1 - m.burnishNorm) * 0.45;
+          ctx.beginPath();
+          ctx.ellipse(px, py, rx, ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Surface moisture darkening if raw & water is on
+        if (state.waterOn && m.stearateCoverage < 0.45) {
+          ctx.fillStyle = 'rgba(43, 140, 190, 0.22)';
+          ctx.fillRect(0, surfaceY, w, (0.45 - m.stearateCoverage) * 90);
+        }
+
+        // Calcium Stearate Hydrophobic Crystal Barrier (grows with soapCoats + burnish)
+        if (m.stearateCoverage > 0.02) {
+          const barrierH = 4 + m.stearateCoverage * 14;
+          ctx.fillStyle = p.stearate;
+          ctx.globalAlpha = 0.35 + m.stearateCoverage * 0.6;
+          ctx.fillRect(0, surfaceY - barrierH * 0.5, w, barrierH);
+          ctx.globalAlpha = 1;
+
+          // Crystalline platelets along the barrier
+          const count = Math.floor(14 + m.stearateCoverage * 24);
+          ctx.strokeStyle = state.theme === 'dark' ? '#dce89f' : '#3f4a1d';
+          ctx.lineWidth = 1.4;
+          for (let i = 0; i < count; i++) {
+            const cx = (i + 0.5) * (w / count);
+            const cy = surfaceY + Math.sin(i * 1.7 + state.t * 0.6) * 1.5;
+            ctx.beginPath();
+            ctx.moveTo(cx - 5, cy - 2);
+            ctx.lineTo(cx + 5, cy + 2);
+            ctx.stroke();
+          }
+        }
+
+        // Animated Olive Oil Soap Fatty Acid molecules bonding into the surface
+        const molCount = Math.round(state.soapCoats * 5);
+        for (let i = 0; i < molCount; i++) {
+          const mx = ((i * 73 + state.t * 14) % (w - 40)) + 20;
+          const cycle = (state.t * 0.45 + i * 0.31) % 1;
+          const my = surfaceY - 58 + cycle * 56;
+          const alpha = cycle > 0.85 ? (1 - cycle) * 6.5 : 0.75;
+          ctx.globalAlpha = Math.max(0, alpha);
+          ctx.fillStyle = p.soapMolecule;
+          ctx.beginPath();
+          ctx.arc(mx, my, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+          // hydrophobic tail
+          ctx.strokeStyle = p.soapMolecule;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(mx, my - 3.5);
+          ctx.lineTo(mx + Math.sin(state.t * 4 + i) * 3, my - 11);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+
+        // Live Water Drops Simulation
+        if (state.waterOn) {
+          for (const d of drops) {
+            if (state.playing) {
+              if (d.phase === 'fall') {
+                d.y += d.vy * dt;
+                if (d.y * h >= surfaceY - d.r) {
+                  d.y = (surfaceY - d.r) / h;
+                  d.age = 0;
+                  d.phase = m.contactAngle >= 85 ? 'roll' : 'soak';
+                }
+              } else if (d.phase === 'roll') {
+                d.age += dt;
+                d.x += d.vx * dt;
+                if (d.age > 2.2 || d.x < 0.04 || d.x > 0.96) {
+                  d.x = 0.12 + Math.random() * 0.76;
+                  d.y = -0.08 - Math.random() * 0.25;
+                  d.phase = 'fall';
+                }
+              } else {
+                d.age += dt;
+                if (d.age > 1.35) {
+                  d.x = 0.12 + Math.random() * 0.76;
+                  d.y = -0.08 - Math.random() * 0.25;
+                  d.phase = 'fall';
+                }
+              }
+            }
+
+            const dx = d.x * w;
+            const dy = d.y * h;
+            if (dy < -16) continue;
+
+            ctx.fillStyle = p.water;
+            if (d.phase === 'fall') {
+              ctx.beginPath();
+              ctx.arc(dx, dy, d.r * 0.85, 0, Math.PI * 2);
+              ctx.fill();
+            } else if (d.phase === 'roll') {
+              // Tight high-contact-angle hydrophobic bead
+              const beadR = d.r * (0.95 + (m.contactAngle - 85) / 140);
+              ctx.beginPath();
+              ctx.arc(dx, surfaceY - beadR * 0.88, beadR, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.fillStyle = p.waterHighlight;
+              ctx.globalAlpha = 0.65;
+              ctx.beginPath();
+              ctx.arc(dx - beadR * 0.32, surfaceY - beadR * 1.18, beadR * 0.25, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.globalAlpha = 1;
+            } else {
+              // Flattening & soaking into open lime pores
+              const spread = 1 + d.age * 1.8;
+              const fade = Math.max(0, 1 - d.age / 1.35);
+              ctx.globalAlpha = fade * 0.75;
+              ctx.beginPath();
+              ctx.ellipse(dx, surfaceY + d.age * 10, d.r * spread, Math.max(2, d.r * 0.45 * fade), 0, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.globalAlpha = 1;
+            }
+          }
+        }
+
+        // Layer Labels (min 12px)
+        ctx.font = '600 12px "Open Sans", sans-serif';
+        ctx.fillStyle = p.ink;
+        ctx.fillText('Air & Water Surface', 14, 24);
+        ctx.fillStyle = m.stearateCoverage > 0.2 ? p.good : p.muted;
+        ctx.fillText(
+          m.stearateCoverage > 0.2
+            ? 'Calcium Stearate Barrier (Hydrophobic)'
+            : 'No Soap Barrier Yet (Absorbent Lime)',
+          14,
+          surfaceY - 14
+        );
+        ctx.fillStyle = p.ink;
+        ctx.fillText('Slaked Lime Plaster Matrix · Ca(OH)₂', 14, surfaceY + 34);
+        ctx.font = '12px monospace';
+        ctx.fillStyle = p.muted;
+        ctx.fillText('Ca(OH)₂ + Olive Oil Soap → Calcium Stearate + H₂O', 14, h - 14);
+
+        // Hover zone inspector
+        if (state.hoverY >= 0) {
+          if (state.hoverY < surfaceY - 18) {
+            inspectorText.textContent =
+              m.contactAngle >= 95
+                ? 'Water Droplets: High contact angle (' + m.contactAngle + '°) ,  beads roll cleanly off the soaped Tadelakt surface.'
+                : 'Water Droplets: Low contact angle (' + m.contactAngle + '°) ,  water flattens and wicks into open lime pores.';
+          } else if (state.hoverY <= surfaceY + 18) {
+            inspectorText.textContent =
+              'Saponification Interface: Olive oil soap reacts with free lime to form insoluble calcium stearate crystals while staying vapor-permeable.';
+          } else {
+            inspectorText.textContent =
+              'Lime Plaster Matrix: River-stone burnishing compresses mineral pores (' + m.poreClosure + '% closed) to lock in durability and luster.';
+          }
+        }
+
+        // Live Readout
+        liveReadout.textContent =
+          'Contact Angle: ' + m.contactAngle + '° · Pore Closure: ' + m.poreClosure + '% · ' + m.status;
+      }
+
+      function drawTrowelScene(w, h, dt) {
+        const p = palette();
+        const m = computeTrowelModel();
+        const surfaceY = h * 0.64;
+
+        ctx.fillStyle = p.bg;
+        ctx.fillRect(0, 0, w, h);
+
+        // Plaster base layer
+        const grad = ctx.createLinearGradient(0, surfaceY, 0, h);
+        grad.addColorStop(0, p.limeTop);
+        grad.addColorStop(1, p.limeDeep);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, surfaceY, w, h - surfaceY);
+
+        // Oscillating trowel horizontal sweep
+        const sweep = (Math.sin(state.t * 1.15) + 1) / 2; // 0 -> 1
+        const tipX = 70 + sweep * (w - 170);
+        const chatterJitter = m.chatter > 0 ? Math.sin(state.t * 48) * m.chatter * 4.5 : 0;
+        const tipY = surfaceY - 1 + chatterJitter;
+
+        // Burnished sheen trail behind the trowel
+        const sheenAlpha = (m.sheen / 100) * 0.55;
+        ctx.fillStyle = state.theme === 'dark' ? 'rgba(255,255,255,' + sheenAlpha + ')' : 'rgba(73,163,61,' + (sheenAlpha * 0.45) + ')';
+        ctx.fillRect(0, surfaceY - 2, tipX, 5);
+
+        // Calcite platelet alignment visualization inside plaster
+        for (let i = 0; i < 24; i++) {
+          const px = 22 + i * ((w - 44) / 24);
+          const py = surfaceY + 18 + (i % 3) * 18;
+          const compressed = px < tipX;
+          const tilt = compressed ? (1 - m.sheen / 100) * 0.7 : 0.85 * ((i % 2) ? 1 : -1);
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.rotate(tilt);
+          ctx.strokeStyle = compressed ? p.good : p.pore;
+          ctx.lineWidth = compressed ? 2 : 1.5;
+          ctx.beginPath();
+          ctx.moveTo(-8, 0);
+          ctx.lineTo(8, 0);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Chatter ridges / steel burn marks when angle too steep or plaster too dry
+        if (m.chatter > 0.25 || m.burnMarks > 0.25) {
+          for (let x = 28; x < tipX; x += 18) {
+            ctx.strokeStyle = m.burnMarks > 0.4 ? 'rgba(30,35,45,0.55)' : p.warn;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(x, surfaceY - 3);
+            ctx.lineTo(x + 4, surfaceY + 4);
+            ctx.stroke();
+          }
+        }
+
+        // Draw Venetian Trowel at exact Blade Angle
+        const rad = (-state.angle * Math.PI) / 180;
+        const bladeLen = 115;
+        ctx.save();
+        ctx.translate(tipX, tipY);
+
+        // Angle arc indicator
+        ctx.strokeStyle = m.chatter > 0.4 ? p.danger : p.good;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(0, 0, 42, rad, 0);
+        ctx.stroke();
+        ctx.font = '600 12px monospace';
+        ctx.fillStyle = m.chatter > 0.4 ? p.danger : p.good;
+        ctx.fillText(state.angle + '°', 48, -10);
+
+        // Pressure downward vector arrow
+        const arrowLen = 18 + (state.pressure / 100) * 44;
+        ctx.strokeStyle = p.ink;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, -arrowLen - 28);
+        ctx.lineTo(0, -28);
+        ctx.lineTo(-5, -35);
+        ctx.moveTo(0, -28);
+        ctx.lineTo(5, -35);
+        ctx.stroke();
+
+        // Blade
+        ctx.rotate(rad);
+        ctx.fillStyle = p.steel;
+        ctx.strokeStyle = p.steelEdge;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.rect(0, -5, bladeLen, 5);
+        ctx.fill();
+        ctx.stroke();
+
+        // Shank & Wooden Handle
+        ctx.fillStyle = p.steelEdge;
+        ctx.fillRect(bladeLen * 0.42, -16, 12, 11);
+        ctx.fillStyle = p.handle;
+        ctx.beginPath();
+        ctx.roundRect(bladeLen * 0.25, -30, 58, 15, 6);
+        ctx.fill();
+        ctx.restore();
+
+        // Labels
+        ctx.font = '600 12px "Open Sans", sans-serif';
+        ctx.fillStyle = p.ink;
+        ctx.fillText('Venetian / Tadelakt Stainless Trowel · Pressure: ' + state.pressure + '%', 14, 24);
+        ctx.fillStyle = m.chatter > 0.4 ? p.danger : p.good;
+        ctx.fillText(m.zone, 14, 44);
+        ctx.fillStyle = p.ink;
+        ctx.fillText('Mineral Plaster Coat (' + state.stage.toUpperCase() + ')', 14, surfaceY + 86);
+
+        if (state.hoverY >= 0) {
+          if (state.hoverY < surfaceY - 12) {
+            inspectorText.textContent =
+              'Trowel Blade (' + state.angle + '°): Keep 15° to 22° for laying on wet coats, and 30° to 45° on leather-hard plaster for mirror burnishing.';
+          } else {
+            inspectorText.textContent =
+              'Calcite Platelets: Firm burnishing aligns mineral crystals flat (' + m.sheen + '% sheen index) and closes micro-pores.';
+          }
+        }
+
+        liveReadout.textContent =
+          'Angle: ' + state.angle + '° · Sheen Index: ' + m.sheen + '% · ' + m.zone;
+      }
+
+      let lastTs = performance.now();
+      function frame(ts) {
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+        if (state.playing && !document.hidden) {
+          state.t += dt;
+        }
+        const rect = canvas.getBoundingClientRect();
+        if (state.mode === 'soap') {
+          drawSoapScene(rect.width, 360, dt);
+        } else {
+          drawTrowelScene(rect.width, 360, dt);
+        }
+        requestAnimationFrame(frame);
+      }
+
+      function syncUi() {
+        soapCoatsVal.textContent = Number(state.soapCoats).toFixed(1).replace(/\.0$/, '') + ' coats';
+        stoneBurnishVal.textContent = state.burnish + '%';
+        bladeAngleVal.textContent = state.angle + '°';
+        handPressureVal.textContent = state.pressure + '%';
+
+        btnWaterToggle.textContent = state.waterOn ? 'Water Drops: ON' : 'Water Drops: OFF';
+        btnWaterToggle.style.background = state.waterOn ? '#49a33d' : '#4a5568';
+
+        btnPlay.textContent = state.playing ? 'Pause' : 'Play';
+        btnTheme.textContent = state.theme === 'light' ? 'Dark Theme' : 'Light Theme';
+        btnIgFrame.textContent = state.igMode ? 'Wide Site View' : 'IG Reel View';
+
+        if (state.mode === 'soap') {
+          figBadge.textContent = 'Fig 1';
+          figTitle.textContent = 'Tadelakt Lime + Olive Oil Soap Saponification';
+          hintLeft.textContent = 'Drag sliders to see Ca(OH)₂ + olive oil soap form a waterproof barrier.';
+          controlsSoap.classList.remove('hidden');
+          controlsTrowel.classList.add('hidden');
+          tabSoap.style.background = '#1a2332';
+          tabSoap.style.color = '#faf9f6';
+          tabTrowel.style.background = '';
+          tabTrowel.style.color = '';
+        } else {
+          figBadge.textContent = 'Fig 2';
+          figTitle.textContent = 'Venetian & Tadelakt Trowel Angle Mechanics';
+          hintLeft.textContent = 'Compare 15° lay-on vs. 35° leather-hard burnishing vs. steep chatter.';
+          controlsSoap.classList.add('hidden');
+          controlsTrowel.classList.remove('hidden');
+          tabTrowel.style.background = '#1a2332';
+          tabTrowel.style.color = '#faf9f6';
+          tabSoap.style.background = '';
+          tabSoap.style.color = '';
+        }
+
+        stageBtns.forEach((b) => {
+          const active = b.dataset.stage === state.stage;
+          b.style.background = active ? '#46794e' : '';
+          b.style.color = active ? '#ffffff' : '';
+        });
+      }
+
+      // Event Listeners
+      tabSoap.addEventListener('click', () => { state.mode = 'soap'; syncUi(); });
+      tabTrowel.addEventListener('click', () => { state.mode = 'trowel'; syncUi(); });
+
+      soapCoatsEl.addEventListener('input', (e) => { state.soapCoats = parseFloat(e.target.value); syncUi(); });
+      stoneBurnishEl.addEventListener('input', (e) => { state.burnish = parseInt(e.target.value, 10); syncUi(); });
+      btnWaterToggle.addEventListener('click', () => { state.waterOn = !state.waterOn; syncUi(); });
+      btnPresetRaw.addEventListener('click', () => {
+        state.soapCoats = 0; state.burnish = 15;
+        soapCoatsEl.value = '0'; stoneBurnishEl.value = '15';
+        syncUi();
+      });
+      btnPresetSealed.addEventListener('click', () => {
+        state.soapCoats = 3; state.burnish = 95;
+        soapCoatsEl.value = '3'; stoneBurnishEl.value = '95';
+        syncUi();
+      });
+
+      bladeAngleEl.addEventListener('input', (e) => { state.angle = parseInt(e.target.value, 10); syncUi(); });
+      handPressureEl.addEventListener('input', (e) => { state.pressure = parseInt(e.target.value, 10); syncUi(); });
+      stageBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          state.stage = b.dataset.stage;
+          if (state.stage === 'wet') { state.angle = 18; bladeAngleEl.value = '18'; }
+          if (state.stage === 'leather') { state.angle = 35; bladeAngleEl.value = '35'; }
+          if (state.stage === 'dry') { state.angle = 52; bladeAngleEl.value = '52'; }
+          syncUi();
+        });
+      });
+
+      btnPlay.addEventListener('click', () => { state.playing = !state.playing; syncUi(); });
+      btnTheme.addEventListener('click', () => {
+        state.theme = state.theme === 'light' ? 'dark' : 'light';
+        document.body.classList.toggle('theme-dark', state.theme === 'dark');
+        document.body.classList.toggle('theme-light', state.theme === 'light');
+        syncUi();
+      });
+      btnIgFrame.addEventListener('click', () => {
+        state.igMode = !state.igMode;
+        appShell.classList.toggle('ig-frame', state.igMode);
+        syncUi();
+        setTimeout(resizeCanvas, 260);
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        state.hoverX = e.clientX - rect.left;
+        state.hoverY = e.clientY - rect.top;
+      });
+      canvas.addEventListener('pointerleave', () => {
+        state.hoverX = -1;
+        state.hoverY = -1;
+        inspectorText.textContent = 'Hover or tap any layer on the diagram to inspect the chemistry & physics.';
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'BUTTON') {
+          e.preventDefault();
+          state.playing = !state.playing;
+          syncUi();
+        }
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      syncUi();
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>

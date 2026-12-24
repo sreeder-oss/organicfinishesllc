@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OF Template ,  Room Blueprint &amp; Ames Laser Takeoff | Organic Finishes LLC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #1a2332;
+      --navy-soft: #263348;
+      --forest: #49a33d;
+      --muted-forest: #46794e;
+      --olive: #5a5a36;
+      --alabaster: #faf9f6;
+      --limestone: #f3f1ed;
+      --slate: #4a5568;
+      --border: rgba(26, 35, 50, 0.14);
+      --border-strong: rgba(26, 35, 50, 0.28);
+      --wet-fill: rgba(70, 121, 78, 0.16);
+      --wet-stroke: #46794e;
+      --dry-fill: rgba(26, 35, 50, 0.04);
+      --verify-fill: rgba(90, 90, 54, 0.14);
+      --verify-stroke: #5a5a36;
+      --deduct-fill: rgba(26, 35, 50, 0.08);
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--alabaster);
+      color: var(--navy);
+      font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+      font-weight: 400;
+      margin: 0;
+      letter-spacing: 0.01em;
+    }
+
+    /* Top Official Brand Header */
+    .brand-header {
+      background-color: var(--navy);
+      color: var(--white);
+      border-bottom: 3px solid var(--forest);
+      padding: 16px 24px;
+    }
+
+    .brand-header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .of-monogram {
+      width: 44px;
+      height: 44px;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      background: linear-gradient(145deg, rgba(73, 163, 61, 0.22), rgba(70, 121, 78, 0.08));
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 20px;
+      line-height: 1.15;
+    }
+
+    .brand-tagline {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.72);
+      margin-top: 2px;
+    }
+
+    .header-meta {
+      text-align: right;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.5;
+    }
+
+    .header-meta a {
+      color: #a8e09f;
+      text-decoration: none;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 20px 36px;
+    }
+
+    /* Sheet Title Block */
+    .title-bar {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .project-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted-forest);
+      margin-bottom: 4px;
+    }
+
+    .project-title {
+      font-size: 28px;
+      line-height: 1.15;
+      color: var(--navy);
+    }
+
+    .project-sub {
+      color: var(--slate);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .stamp-badge {
+      border: 1.5px solid var(--olive);
+      color: var(--olive);
+      background: rgba(90, 90, 54, 0.08);
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.35;
+      max-width: 280px;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      width: 100%;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button, .btn {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 4px;
+      padding: 8px 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--white);
+      color: var(--navy);
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    button:hover {
+      background: var(--limestone);
+    }
+
+    .btn-primary {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--muted-forest);
+      border-color: var(--muted-forest);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-soft);
+    }
+
+    /* Main Grid Layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 1020px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .header-meta {
+        text-align: left;
+      }
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: var(--limestone);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 19px;
+      color: var(--navy);
+    }
+
+    .card-subtitle {
+      font-size: 11px;
+      color: var(--slate);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+
+    /* Layer Toolbar */
+    .layer-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      background: #fcfbf9;
+      font-size: 12px;
+      align-items: center;
+    }
+
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--navy);
+      font-weight: 500;
+      user-select: none;
+    }
+
+    .toggle-chip input {
+      accent-color: var(--forest);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    /* SVG Blueprint Canvas */
+    .svg-stage {
+      padding: 12px;
+      background: var(--white);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: auto;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      max-width: 780px;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #faf9f6;
+    }
+
+    /* Legend & Zone Key */
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: #fcfbf9;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .swatch-wet { background: var(--wet-fill); border: 1.5px solid var(--wet-stroke); }
+    .swatch-dry { background: var(--dry-fill); border: 1.5px solid var(--navy); }
+    .swatch-verify { background: repeating-linear-gradient(-45deg, rgba(90,90,54,0.12), rgba(90,90,54,0.12) 3px, rgba(90,90,54,0.28) 3px, rgba(90,90,54,0.28) 6px); border: 1.5px dashed var(--olive); }
+    .swatch-deduct { background: var(--deduct-fill); border: 1.5px dotted var(--slate); }
+
+    /* Site Verification Panel */
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .verify-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .verify-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .verify-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .verify-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flag-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--olive);
+    }
+
+    .verify-help {
+      font-size: 11.5px;
+      color: var(--slate);
+    }
+
+    select, input[type="text"], input[type="number"] {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 12.5px;
+      padding: 6px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--white);
+      color: var(--navy);
+    }
+
+    select:focus, input:focus {
+      outline: none;
+      border-color: var(--forest);
+      box-shadow: 0 0 0 2px rgba(73, 163, 61, 0.16);
+    }
+
+    .radio-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .radio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      font-size: 11.5px;
+      cursor: pointer;
+      background: var(--alabaster);
+    }
+
+    .radio-pill input {
+      accent-color: var(--forest);
+      margin: 0;
+    }
+
+    /* Ames Laser Workflow Box */
+    .ames-banner {
+      background: var(--limestone);
+      border-left: 3px solid var(--forest);
+      padding: 10px 14px;
+      font-size: 12px;
+      color: var(--navy);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    /* Summary KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--alabaster);
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .kpi-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 9px 11px;
+    }
+
+    .kpi-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate);
+    }
+
+    .kpi-value {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 22px;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .kpi-box.wet .kpi-value { color: var(--muted-forest); }
+    .kpi-box.total .kpi-value { color: var(--forest); }
+
+    /* Takeoff Table */
+    .table-card {
+      margin-top: 18px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+      font-size: 12.5px;
+    }
+
+    thead th {
+      background: var(--limestone);
+      color: var(--navy);
+      text-align: left;
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr.section-divider td {
+      background: rgba(26, 35, 50, 0.045);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--navy);
+      padding: 7px 12px;
+    }
+
+    tbody tr.section-divider.wet-div td {
+      background: rgba(70, 121, 78, 0.11);
+      color: var(--muted-forest);
+    }
+
+    tbody tr.section-divider.deduct-div td {
+      background: rgba(90, 90, 54, 0.09);
+      color: var(--olive);
+    }
+
+    tbody td {
+      padding: 8px 12px;
+      vertical-align: middle;
+    }
+
+    .surface-code {
+      display: inline-block;
+      min-width: 26px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      background: var(--limestone);
+      border: 1px solid var(--border-strong);
+      color: var(--navy);
+      margin-right: 6px;
+    }
+
+    .surface-code.wet {
+      background: var(--wet-fill);
+      border-color: var(--wet-stroke);
+      color: var(--muted-forest);
+    }
+
+    .surface-code.verify {
+      background: var(--verify-fill);
+      border-color: var(--verify-stroke);
+      color: var(--olive);
+    }
+
+    .dim-input {
+      width: 96px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 12px;
+      padding: 5px 7px;
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      background: var(--alabaster);
+    }
+
+    .dim-input::placeholder {
+      color: rgba(74, 85, 104, 0.65);
+    }
+
+    .dim-input.warn {
+      border-color: #b45309;
+      background: #fef3c7;
+    }
+
+    .sf-cell {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .sf-cell.tbd {
+      font-weight: 500;
+      color: var(--slate);
+      font-style: italic;
+    }
+
+    .sf-cell.deduct {
+      color: var(--olive);
+    }
+
+    .note-input {
+      width: 100%;
+      min-width: 160px;
+      font-size: 11.5px;
+      padding: 4px 6px;
+      border: 1px solid rgba(26, 35, 50, 0.14);
+      border-radius: 3px;
+    }
+
+    .zone-pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 6px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .zone-wet { background: var(--wet-fill); color: var(--muted-forest); border: 1px solid rgba(70,121,78,0.35); }
+    .zone-dry { background: var(--dry-fill); color: var(--navy); border: 1px solid var(--border-strong); }
+    .zone-verify { background: var(--verify-fill); color: var(--olive); border: 1px dashed var(--olive); }
+    .zone-deduct { background: var(--deduct-fill); color: var(--slate); border: 1px dotted var(--slate); }
+
+    .warn-bar {
+      display: none;
+      margin: 10px 16px 0;
+      padding: 8px 12px;
+      background: #fef3c7;
+      border: 1px solid #d97706;
+      border-radius: 4px;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .warn-bar.visible {
+      display: block;
+    }
+
+    .waste-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--limestone);
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    /* Quick Spec / 3D Handoff Notes */
+    .callout-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: var(--slate);
+    }
+
+    .callout-list li {
+      margin-bottom: 6px;
+    }
+
+    .callout-list strong {
+      color: var(--navy);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy);
+      color: var(--white);
+      border-left: 4px solid var(--forest);
+      padding: 11px 16px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(26, 35, 50, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .brand-footer {
+      margin-top: 28px;
+      background: var(--navy);
+      color: rgba(255, 255, 255, 0.8);
+      padding: 18px 24px;
+      font-size: 11.5px;
+      border-top: 3px solid var(--olive);
+    }
+
+    .brand-footer-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .brand-footer a {
+      color: #a8e09f;
+      text-decoration: none;
+    }
+
+    /* Print styling */
+    @media print {
+      body {
+        background: #ffffff;
+        font-size: 11px;
+      }
+      .actions-row, .layer-toolbar, .no-print, .toast {
+        display: none !important;
+      }
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        break-inside: avoid;
+        border-color: #999;
+      }
+      .dim-input, .note-input, select {
+        border: 1px solid #bbb;
+        background: #fff;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Official OF Brand Header -->
+  <header class="brand-header">
+    <div class="brand-header-inner">
+      <div class="brand-identity">
+        <div class="of-monogram" aria-hidden="true">OF</div>
+        <div>
+          <div class="brand-name">Organic Finishes LLC</div>
+          <div class="brand-tagline">paint &amp; plaster &nbsp;&bull;&nbsp; est. 2025 &nbsp;&bull;&nbsp; CSI Division 09 94 00</div>
+        </div>
+      </div>
+      <div class="header-meta">
+        <div><a href="https://organicfinishesllc.org" target="_blank" rel="noopener">organicfinishesllc.org</a> &nbsp;|&nbsp; <a href="mailto:contact@organicfinishesllc.org">contact@organicfinishesllc.org</a></div>
+        <div>405-816-0750 &nbsp;|&nbsp; @organic.finishes &nbsp;|&nbsp; OK &bull; KS &bull; MO &bull; AR &bull; TX</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Title Block -->
+    <section class="title-bar">
+      <div>
+        <div class="project-kicker">2D Architectural Blueprint &amp; Field Measurement Worksheet</div>
+        <h1 class="project-title">[Client Name] ,  [Project / Room Name] (Microcement Scope)</h1>
+        <div class="project-sub">
+          Reusable Organic Finishes LLC Template &bull;
+          Replace placeholders with field sketch &amp; Ames Laser readings &bull; Pre-3D Sculta massing worksheet
+        </div>
+      </div>
+      <div class="stamp-badge">
+        Concept Layout ,  Not to Scale<br />
+        Pending Ames Laser Takeoff<br />
+        <span style="font-weight: 500; text-transform: none; letter-spacing: 0;">Placeholder dimensions only (TBD)</span>
+      </div>
+      <div class="actions-row">
+        <div class="btn-group">
+          <button type="button" class="btn-primary" id="btnDownloadSvg">Download Clean SVG</button>
+          <button type="button" class="btn-navy" id="btnCopySummary">Copy OF Studio Summary</button>
+          <button type="button" id="btnPrint">Print Field Sheet</button>
+          <button type="button" id="btnReset">Clear All Inputs</button>
+        </div>
+        <div style="font-size: 11.5px; color: var(--slate);">
+          Sheet: <strong>[A-101]</strong> &nbsp;&bull;&nbsp; Rev: <strong>[0]</strong> &nbsp;&bull;&nbsp; Date: <strong>[MM/DD/YYYY]</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Workspace -->
+    <div class="workspace-grid">
+      <!-- Left: Razor-Sharp Vector Blueprint -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Top-Down Floor Plan Blueprint</div>
+            <div class="card-subtitle">North = Window Wall &bull; Clockwise Capture Order (A &rarr; B &rarr; C &rarr; D)</div>
+          </div>
+          <div style="font-size: 11px; font-weight: 700; color: var(--olive); letter-spacing: 0.06em; text-transform: uppercase;">
+            Schematic / NTS
+          </div>
+        </div>
+
+        <!-- Layer Controls -->
+        <div class="layer-toolbar">
+          <label class="toggle-chip"><input type="checkbox" id="togGrid" checked /> Grid</label>
+          <label class="toggle-chip"><input type="checkbox" id="togZones" checked /> Surface Zones</label>
+          <label class="toggle-chip"><input type="checkbox" id="togDims" checked /> Dimension Lines</label>
+          <label class="toggle-chip"><input type="checkbox" id="togCallouts" checked /> Site Flags &amp; Wall IDs</label>
+          <label class="toggle-chip"><input type="checkbox" id="togLiveDims" checked /> Show Live Inputs on Plan</label>
+        </div>
+
+        <div class="svg-stage">
+          <!-- Standalone Vector SVG Blueprint -->
+          <svg id="blueprintSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 880" width="760" height="880" role="img" aria-label="Reusable 2D architectural floor plan blueprint template for Organic Finishes LLC">
+            <defs>
+              <!-- Architectural Grid Patterns -->
+              <pattern id="minorGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(26,35,50,0.055)" stroke-width="0.7" />
+              </pattern>
+              <pattern id="majorGrid" width="100" height="100" patternUnits="userSpaceOnUse">
+                <rect width="100" height="100" fill="url(#minorGrid)" />
+                <path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(26,35,50,0.11)" stroke-width="1.0" />
+              </pattern>
+              <!-- Hatching for Verify-on-Site Rectangle -->
+              <pattern id="verifyHatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="10" stroke="#5a5a36" stroke-width="1.6" stroke-opacity="0.45" />
+              </pattern>
+              <!-- Hatching for Masonry/Wall Fill -->
+              <pattern id="wallHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#1a2332" stroke-width="1.2" stroke-opacity="0.3" />
+              </pattern>
+              <!-- Wet Zone Subtle Tile/Trowel Texture -->
+              <pattern id="wetHatch" width="14" height="14" patternUnits="userSpaceOnUse">
+                <path d="M 14 0 L 0 0 0 14" fill="none" stroke="#46794e" stroke-width="0.6" stroke-opacity="0.2" />
+              </pattern>
+              <!-- Dimension Arrow Markers -->
+              <marker id="dimTick" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <line x1="2" y1="8" x2="8" y2="2" stroke="#1a2332" stroke-width="1.6" />
+              </marker>
+              <marker id="arrowNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1a2332" />
+              </marker>
+              <marker id="arrowOlive" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5a5a36" />
+              </marker>
+            </defs>
+
+            <!-- Paper Background -->
+            <rect x="0" y="0" width="760" height="880" fill="#faf9f6" />
+
+            <!-- Sheet Outer Border Frame -->
+            <rect x="14" y="14" width="732" height="852" fill="none" stroke="#1a2332" stroke-width="1.8" />
+            <rect x="19" y="19" width="722" height="842" fill="none" stroke="rgba(26,35,50,0.28)" stroke-width="0.8" />
+
+            <!-- Background Architectural Grid -->
+            <g id="svgLayerGrid">
+              <rect x="20" y="20" width="720" height="752" fill="url(#majorGrid)" />
+            </g>
+
+            <!-- Watermark Stamp -->
+            <g transform="translate(380, 96)">
+              <rect x="-250" y="-22" width="500" height="36" rx="3" fill="rgba(90,90,54,0.08)" stroke="#5a5a36" stroke-width="1.2" stroke-dasharray="6,3" />
+              <text x="0" y="1" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#5a5a36">
+                CONCEPT LAYOUT ,  NOT TO SCALE (PENDING AMES LASER TAKEOFF)
+              </text>
+            </g>
+
+            <!-- Top-Left Sheet Label & North Arrow -->
+            <g transform="translate(66, 56)">
+              <circle cx="0" cy="0" r="18" fill="#ffffff" stroke="#1a2332" stroke-width="1.3" />
+              <polygon points="0,-14 -5,4 0,0 5,4" fill="#1a2332" />
+              <text x="0" y="-23" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#1a2332">N</text>
+            </g>
+            <g transform="translate(96, 50)">
+              <text x="0" y="0" font-family="DM Serif Display, Georgia, serif" font-size="17" fill="#1a2332">[Client Name] ,  [Project / Room Name]</text>
+              <text x="0" y="16" font-family="Open Sans, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="0.8" fill="#46794e">MICROCEMENT SCOPE &bull; TOP-DOWN FLOOR PLAN (NTS)</text>
+            </g>
+
+            <!-- ========================================================= -->
+            <!-- ROOM COORDINATE SYSTEM                                    -->
+            <!-- Outer wall box: x=200..540 (W=340), y=180..680 (L=500)    -->
+            <!-- Wall thickness: 14px -> Interior: x=214..526, y=194..666  -->
+            <!-- ========================================================= -->
+
+            <!-- Surface Zones Layer (shaded floor/wet zones) -->
+            <g id="svgLayerZones">
+              <!-- General Dry Floor Area (Alabaster/Warm Tint) -->
+              <rect x="214" y="194" width="312" height="472" fill="#f3f1ed" fill-opacity="0.55" />
+
+              <!-- WET ZONE: Shower Pan (Upper-Right interior, matching sketch gap from N wall) -->
+              <rect x="424" y="236" width="102" height="202" fill="rgba(70,121,78,0.18)" />
+              <rect x="424" y="236" width="102" height="202" fill="url(#wetHatch)" />
+
+              <!-- VERIFY ON SITE ZONE: Secondary vertical rectangle left of shower -->
+              <rect x="372" y="236" width="52" height="214" fill="rgba(90,90,54,0.12)" />
+              <rect x="372" y="236" width="52" height="214" fill="url(#verifyHatch)" />
+
+              <!-- DEDUCTION / FOOTPRINT: Vanity on West wall -->
+              <rect x="214" y="334" width="60" height="148" fill="rgba(26,35,50,0.08)" />
+
+              <!-- DEDUCTION / FOOTPRINT: Toilet tucked below privacy wall -->
+              <rect x="454" y="576" width="72" height="58" rx="4" fill="rgba(26,35,50,0.06)" />
+            </g>
+
+            <!-- Structural Exterior/Perimeter Walls -->
+            <g id="svgWalls">
+              <!-- Wall A (North / Top Wall) ,  split around centered Window (x=305..435) -->
+              <rect x="200" y="180" width="105" height="14" fill="#1a2332" />
+              <rect x="435" y="180" width="105" height="14" fill="#1a2332" />
+
+              <!-- Wall B (East / Right Wall) -->
+              <rect x="526" y="180" width="14" height="500" fill="#1a2332" />
+
+              <!-- Wall C (South / Bottom Wall) ,  split around Entry Door (x=222..294) -->
+              <rect x="200" y="666" width="22" height="14" fill="#1a2332" />
+              <rect x="294" y="666" width="246" height="14" fill="#1a2332" />
+
+              <!-- Wall D (West / Left Wall) -->
+              <rect x="200" y="180" width="14" height="500" fill="#1a2332" />
+
+              <!-- Interior Crisp Linework Outline -->
+              <rect x="214" y="194" width="312" height="472" fill="none" stroke="#1a2332" stroke-width="0.9" />
+            </g>
+
+            <!-- WINDOW (North Wall Centered: x=305..435, y=180..194) -->
+            <g id="svgWindow">
+              <rect x="305" y="180" width="130" height="14" fill="#ffffff" stroke="#1a2332" stroke-width="1.3" />
+              <!-- Sill/Glazing Lines -->
+              <line x1="305" y1="185" x2="435" y2="185" stroke="#46794e" stroke-width="1.4" />
+              <line x1="305" y1="189" x2="435" y2="189" stroke="#46794e" stroke-width="1.4" />
+              <!-- Jamb caps -->
+              <line x1="305" y1="176" x2="305" y2="198" stroke="#1a2332" stroke-width="1.6" />
+              <line x1="435" y1="176" x2="435" y2="198" stroke="#1a2332" stroke-width="1.6" />
+              <!-- Interior window sill projection -->
+              <rect x="301" y="194" width="138" height="5" fill="#faf9f6" stroke="#1a2332" stroke-width="0.9" />
+            </g>
+
+            <!-- ENTRY DOOR (South Wall Bottom-Left: opening x=222..294, swings inward) -->
+            <g id="svgDoor">
+              <!-- Door opening whiteout on wall -->
+              <rect x="222" y="666" width="72" height="14" fill="#faf9f6" stroke="none" />
+              <!-- Jamb ticks -->
+              <line x1="222" y1="666" x2="222" y2="680" stroke="#1a2332" stroke-width="1.6" />
+              <line x1="294" y1="666" x2="294" y2="680" stroke="#1a2332" stroke-width="1.6" />
+              <!-- Door leaf (hinged at left jamb x=222, y=666, swinging 90 deg inward) -->
+              <rect x="222" y="594" width="5" height="72" fill="#faf9f6" stroke="#1a2332" stroke-width="1.4" />
+              <!-- Swing Arc -->
+              <path d="M 227 594 A 72 72 0 0 1 294 666" fill="none" stroke="#4a5568" stroke-width="1.1" stroke-dasharray="4,3" />
+              <text x="256" y="646" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#4a5568">SWING</text>
+            </g>
+
+            <!-- VANITY (West Wall, near middle: x=214..274, y=334..482) -->
+            <g id="svgVanity">
+              <rect x="214" y="334" width="60" height="148" fill="#ffffff" fill-opacity="0.72" stroke="#1a2332" stroke-width="1.6" />
+              <!-- Countertop inner inset -->
+              <rect x="219" y="340" width="50" height="136" fill="none" stroke="rgba(26,35,50,0.28)" stroke-width="0.9" stroke-dasharray="3,2" />
+              <!-- Undermount sink basin outline (schematic) -->
+              <rect x="226" y="384" width="34" height="48" rx="6" fill="none" stroke="#4a5568" stroke-width="1.2" />
+              <circle cx="243" cy="408" r="3" fill="none" stroke="#4a5568" stroke-width="1.1" />
+              <text x="244" y="366" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="0.8" fill="#1a2332">VANITY</text>
+              <text x="244" y="454" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="8.5" fill="#4a5568">(Deduct wall behind)</text>
+              <text id="svgLabelVanity" x="244" y="467" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#5a5a36">W&times;D&times;H = [___]</text>
+            </g>
+
+            <!-- SHOWER (Upper-Right Zone: x=424..526, y=236..438) -->
+            <g id="svgShower">
+              <rect x="424" y="236" width="102" height="202" fill="none" stroke="#46794e" stroke-width="2" />
+              <!-- Subtle sloped pan lines to bottom-right drain -->
+              <line x1="424" y1="236" x2="496" y2="416" stroke="#46794e" stroke-width="0.8" stroke-dasharray="3,3" stroke-opacity="0.65" />
+              <line x1="526" y1="236" x2="496" y2="416" stroke="#46794e" stroke-width="0.8" stroke-dasharray="3,3" stroke-opacity="0.65" />
+              <line x1="424" y1="438" x2="496" y2="416" stroke="#46794e" stroke-width="0.8" stroke-dasharray="3,3" stroke-opacity="0.65" />
+              <line x1="526" y1="438" x2="496" y2="416" stroke="#46794e" stroke-width="0.8" stroke-dasharray="3,3" stroke-opacity="0.65" />
+              <!-- Drain near bottom-right inside shower -->
+              <circle cx="496" cy="416" r="8" fill="#ffffff" stroke="#1a2332" stroke-width="1.4" />
+              <circle cx="496" cy="416" r="3.5" fill="#1a2332" />
+              <text x="496" y="403" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="8" font-weight="700" fill="#1a2332">DRAIN</text>
+
+              <text x="475" y="314" text-anchor="middle" font-family="DM Serif Display, Georgia, serif" font-size="16" fill="#1a2332">Shower</text>
+              <text x="475" y="330" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.6" fill="#46794e">WET ZONE</text>
+              <text x="475" y="342" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="8" fill="#46794e">Waterproof Microcement</text>
+              <text id="svgLabelShower" x="475" y="358" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#1a2332">L&times;W&times;H = [___]</text>
+            </g>
+
+            <!-- SECONDARY RECTANGLE LEFT OF SHOWER (x=372..424, y=236..450) -->
+            <g id="svgShowerAdj">
+              <rect x="372" y="236" width="52" height="214" fill="none" stroke="#5a5a36" stroke-width="1.6" stroke-dasharray="6,3" />
+              <text x="398" y="318" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="8" font-weight="700" fill="#5a5a36" transform="rotate(-90 398 318)">
+                VERIFY ON SITE: CURB / BENCH / GLASS RETURN / LEDGE
+              </text>
+              <circle cx="398" cy="432" r="9" fill="#5a5a36" />
+              <text x="398" y="435.5" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#ffffff">?</text>
+            </g>
+
+            <!-- PRIVACY WALL (extending inward/west from East wall: x=376..526, y=492..524) -->
+            <g id="svgPrivacyWall">
+              <rect x="376" y="492" width="150" height="32" fill="url(#wallHatch)" stroke="#1a2332" stroke-width="2" />
+              <rect x="376" y="492" width="150" height="32" fill="rgba(70,121,78,0.12)" stroke="#1a2332" stroke-width="2" />
+              <text x="451" y="511" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#1a2332">PRIVACY WALL</text>
+              <!-- Face callout labels -->
+              <text x="451" y="486" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="7.5" font-weight="600" fill="#46794e">North Face (coat)</text>
+              <text x="451" y="534" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="7.5" font-weight="600" fill="#46794e">South Face (coat)</text>
+              <text id="svgLabelPrivacy" x="451" y="546" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#1a2332">L&times;T&times;H = [___] (+ end &amp; top caps)</text>
+            </g>
+
+            <!-- TOILET (Lower-right corner behind privacy wall, facing left/west) -->
+            <g id="svgToilet">
+              <!-- Tank against East wall -->
+              <rect x="502" y="582" width="21" height="44" rx="2" fill="#ffffff" stroke="#1a2332" stroke-width="1.4" />
+              <!-- Elongated bowl facing West -->
+              <path d="M 502 588 L 478 588 C 460 588 456 600 456 604 C 456 608 460 620 478 620 L 502 620 Z" fill="#ffffff" stroke="#1a2332" stroke-width="1.4" />
+              <ellipse cx="478" cy="604" rx="14" ry="10" fill="none" stroke="#4a5568" stroke-width="0.9" />
+              <text x="488" y="641" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#1a2332">TOILET</text>
+              <text x="488" y="652" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="7.8" fill="#4a5568">(Facing West)</text>
+            </g>
+
+            <!-- ========================================================= -->
+            <!-- DIMENSION LINES LAYER (TBD PLACEHOLDERS ONLY)             -->
+            <!-- ========================================================= -->
+            <g id="svgLayerDims">
+              <!-- Top Horizontal Dimension: Room W -->
+              <line x1="214" y1="142" x2="214" y2="174" stroke="#1a2332" stroke-width="0.8" />
+              <line x1="526" y1="142" x2="526" y2="174" stroke="#1a2332" stroke-width="0.8" />
+              <line x1="214" y1="152" x2="526" y2="152" stroke="#1a2332" stroke-width="1.2" marker-start="url(#dimTick)" marker-end="url(#dimTick)" />
+              <rect x="305" y="140" width="130" height="22" rx="2" fill="#faf9f6" />
+              <text id="svgDimRoomW" x="370" y="155" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#1a2332">Room W = [___]</text>
+
+              <!-- Window Width Callout -->
+              <line x1="305" y1="166" x2="435" y2="166" stroke="#46794e" stroke-width="1" marker-start="url(#dimTick)" marker-end="url(#dimTick)" />
+              <rect x="316" y="160" width="108" height="14" fill="#faf9f6" />
+              <text id="svgDimWindow" x="370" y="170" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#46794e">Window W&times;H = [___]</text>
+
+              <!-- Left Vertical Dimension: Room L -->
+              <line x1="154" y1="194" x2="194" y2="194" stroke="#1a2332" stroke-width="0.8" />
+              <line x1="154" y1="666" x2="194" y2="666" stroke="#1a2332" stroke-width="0.8" />
+              <line x1="164" y1="194" x2="164" y2="666" stroke="#1a2332" stroke-width="1.2" marker-start="url(#dimTick)" marker-end="url(#dimTick)" />
+              <g transform="translate(159, 430) rotate(-90)">
+                <rect x="-58" y="-12" width="116" height="22" rx="2" fill="#faf9f6" />
+                <text id="svgDimRoomL" x="0" y="3" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#1a2332">Room L = [___]</text>
+              </g>
+
+              <!-- Ceiling Height Center Room Badge -->
+              <g transform="translate(318, 560)">
+                <rect x="-54" y="-15" width="108" height="30" rx="3" fill="#ffffff" stroke="#1a2332" stroke-width="1" />
+                <text id="svgDimCeiling" x="0" y="-1" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#1a2332">Ceiling H = [___]</text>
+                <text x="0" y="10.5" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="7.5" fill="#4a5568">Floor &amp; Clg Coat: TBD</text>
+              </g>
+
+              <!-- Bottom Door Width Callout -->
+              <line x1="222" y1="696" x2="294" y2="696" stroke="#1a2332" stroke-width="1" marker-start="url(#dimTick)" marker-end="url(#dimTick)" />
+              <line x1="222" y1="684" x2="222" y2="704" stroke="#1a2332" stroke-width="0.7" />
+              <line x1="294" y1="684" x2="294" y2="704" stroke="#1a2332" stroke-width="0.7" />
+              <text id="svgDimDoor" x="258" y="714" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#1a2332">Door W&times;H = [___]</text>
+
+              <!-- East Right Vertical Segment Helper Lines (Shower / Privacy / Toilet) -->
+              <line x1="546" y1="236" x2="578" y2="236" stroke="#46794e" stroke-width="0.7" stroke-dasharray="2,2" />
+              <line x1="546" y1="438" x2="578" y2="438" stroke="#46794e" stroke-width="0.7" stroke-dasharray="2,2" />
+              <line x1="566" y1="236" x2="566" y2="438" stroke="#46794e" stroke-width="1" marker-start="url(#dimTick)" marker-end="url(#dimTick)" />
+              <text x="576" y="334" font-family="Open Sans, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#46794e">Shower L</text>
+              <text x="576" y="346" font-family="Open Sans, Arial, sans-serif" font-size="8.5" fill="#4a5568">[___]</text>
+
+              <line x1="546" y1="492" x2="578" y2="492" stroke="#1a2332" stroke-width="0.7" stroke-dasharray="2,2" />
+              <line x1="546" y1="524" x2="578" y2="524" stroke="#1a2332" stroke-width="0.7" stroke-dasharray="2,2" />
+              <text x="576" y="511" font-family="Open Sans, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#1a2332">Wall T = [___]</text>
+            </g>
+
+            <!-- ========================================================= -->
+            <!-- WALL IDs & SITE VERIFICATION FLAGS LAYER                  -->
+            <!-- ========================================================= -->
+            <g id="svgLayerCallouts">
+              <!-- Wall A (North) Badge -->
+              <g transform="translate(370, 212)">
+                <rect x="-46" y="-9" width="92" height="17" rx="3" fill="#1a2332" />
+                <text x="0" y="2.5" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.6" fill="#ffffff">WALL A (NORTH)</text>
+              </g>
+              <!-- Wall B (East) Badge -->
+              <g transform="translate(546, 560) rotate(90)">
+                <rect x="-44" y="-9" width="88" height="17" rx="3" fill="#1a2332" />
+                <text x="0" y="2.5" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.6" fill="#ffffff">WALL B (EAST)</text>
+              </g>
+              <!-- Wall C (South) Badge -->
+              <g transform="translate(405, 650)">
+                <rect x="-46" y="-9" width="92" height="17" rx="3" fill="#1a2332" />
+                <text x="0" y="2.5" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.6" fill="#ffffff">WALL C (SOUTH)</text>
+              </g>
+              <!-- Wall D (West) Badge -->
+              <g transform="translate(184, 530) rotate(-90)">
+                <rect x="-44" y="-9" width="88" height="17" rx="3" fill="#1a2332" />
+                <text x="0" y="2.5" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.6" fill="#ffffff">WALL D (WEST)</text>
+              </g>
+
+              <!-- Leader Callout for Secondary Rectangle Left of Shower -->
+              <line x1="372" y1="262" x2="298" y2="262" stroke="#5a5a36" stroke-width="1.2" marker-end="url(#arrowOlive)" />
+              <g transform="translate(230, 240)">
+                <rect x="0" y="0" width="126" height="46" rx="3" fill="#faf9f6" stroke="#5a5a36" stroke-width="1.2" />
+                <text x="8" y="13" font-family="Open Sans, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#5a5a36">SITE VERIFY #1</text>
+                <text id="svgVerify1Text" x="8" y="25" font-family="Open Sans, Arial, sans-serif" font-size="7.8" fill="#1a2332">Curb / Bench / Glass</text>
+                <text x="8" y="36" font-family="Open Sans, Arial, sans-serif" font-size="7.8" fill="#4a5568">Return / Ledge (TBD)</text>
+              </g>
+
+              <!-- Leader Callout for Privacy Wall End Cap + Top Cap -->
+              <line x1="376" y1="508" x2="314" y2="508" stroke="#1a2332" stroke-width="1.1" marker-end="url(#arrowNavy)" />
+              <g transform="translate(230, 492)">
+                <rect x="0" y="0" width="108" height="36" rx="3" fill="#faf9f6" stroke="#1a2332" stroke-width="1.1" />
+                <text x="7" y="13" font-family="Open Sans, Arial, sans-serif" font-size="8" font-weight="700" fill="#1a2332">SITE VERIFY #2</text>
+                <text x="7" y="24" font-family="Open Sans, Arial, sans-serif" font-size="7.6" fill="#4a5568">End + Top Cap? H=TBD</text>
+              </g>
+
+              <!-- Entry Reference Note -->
+              <g transform="translate(360, 714)">
+                <text x="0" y="0" font-family="Open Sans, Arial, sans-serif" font-size="8.8" font-weight="600" fill="#4a5568">
+                  Start Ames Laser shots clockwise from Entry Door (C &rarr; D &rarr; A &rarr; B)
+                </text>
+              </g>
+
+              <!-- Dynamic Site Note Readouts -->
+              <g transform="translate(570, 610)">
+                <rect x="0" y="0" width="146" height="58" rx="3" fill="#ffffff" stroke="rgba(26,35,50,0.22)" stroke-width="1" />
+                <text x="8" y="14" font-family="Open Sans, Arial, sans-serif" font-size="8" font-weight="700" fill="#1a2332">FIELD SCOPE CHECKS</text>
+                <text id="svgCheckCeiling" x="8" y="28" font-family="Open Sans, Arial, sans-serif" font-size="7.8" fill="#4a5568">&bull; Ceiling Coated: TBD</text>
+                <text id="svgCheckFloor" x="8" y="40" font-family="Open Sans, Arial, sans-serif" font-size="7.8" fill="#4a5568">&bull; Floor Coated: TBD</text>
+                <text id="svgCheckPrivacy" x="8" y="52" font-family="Open Sans, Arial, sans-serif" font-size="7.8" fill="#4a5568">&bull; Privacy Wall: TBD</text>
+              </g>
+
+              <!-- Scale / Orientation Bar Note -->
+              <g transform="translate(66, 738)">
+                <text x="0" y="0" font-family="Open Sans, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#1a2332">REF SKETCH:</text>
+                <text x="64" y="0" font-family="Open Sans, Arial, sans-serif" font-size="8.5" fill="#4a5568">[Sketch File / Field Photo Ref] &bull; Units: Feet / Inches (TBD)</text>
+              </g>
+            </g>
+
+            <!-- ========================================================= -->
+            <!-- OFFICIAL ARCHITECTURAL TITLE BLOCK (FOOTER INSIDE SVG)    -->
+            <!-- ========================================================= -->
+            <g transform="translate(20, 772)">
+              <rect x="0" y="0" width="720" height="88" fill="#f3f1ed" stroke="#1a2332" stroke-width="1.4" />
+              <!-- Vertical dividers -->
+              <line x1="252" y1="0" x2="252" y2="88" stroke="#1a2332" stroke-width="1" />
+              <line x1="516" y1="0" x2="516" y2="88" stroke="#1a2332" stroke-width="1" />
+              <line x1="516" y1="44" x2="720" y2="44" stroke="#1a2332" stroke-width="1" />
+
+              <!-- Column 1: Organic Finishes LLC Brand Block -->
+              <rect x="14" y="16" width="38" height="38" rx="3" fill="#1a2332" />
+              <text x="33" y="42" text-anchor="middle" font-family="DM Serif Display, Georgia, serif" font-size="18" fill="#faf9f6">OF</text>
+              <text x="62" y="29" font-family="DM Serif Display, Georgia, serif" font-size="15.5" fill="#1a2332">Organic Finishes LLC</text>
+              <text x="62" y="42" font-family="Open Sans, Arial, sans-serif" font-size="8.5" font-weight="600" letter-spacing="1" fill="#46794e">PAINT &amp; PLASTER</text>
+              <text x="14" y="64" font-family="Open Sans, Arial, sans-serif" font-size="8.2" fill="#4a5568">organicfinishesllc.org &bull; 405-816-0750</text>
+              <text x="14" y="76" font-family="Open Sans, Arial, sans-serif" font-size="8.2" fill="#4a5568">contact@organicfinishesllc.org &bull; @organic.finishes</text>
+
+              <!-- Column 2: Project Info -->
+              <text x="266" y="19" font-family="Open Sans, Arial, sans-serif" font-size="8" font-weight="700" letter-spacing="0.8" fill="#46794e">PROJECT &amp; SCOPE</text>
+              <text x="266" y="38" font-family="DM Serif Display, Georgia, serif" font-size="15.5" fill="#1a2332">[Client Name] ,  [Location]</text>
+              <text x="266" y="54" font-family="Open Sans, Arial, sans-serif" font-size="9" font-weight="600" fill="#1a2332">[Room / Wet-Area] Microcement Finish Concept</text>
+              <text x="266" y="68" font-family="Open Sans, Arial, sans-serif" font-size="8.1" fill="#4a5568">CSI Div 09 94 00 &bull; Pre-3D Sculta Massing Draft</text>
+              <text x="266" y="80" font-family="Open Sans, Arial, sans-serif" font-size="8.1" fill="#5a5a36" font-weight="700">STATUS: PENDING FIELD LASER TAKEOFF</text>
+
+              <!-- Column 3: Sheet Metadata -->
+              <text x="530" y="17" font-family="Open Sans, Arial, sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.6" fill="#4a5568">SHEET NO.</text>
+              <text x="530" y="35" font-family="DM Serif Display, Georgia, serif" font-size="18" fill="#1a2332">A-101</text>
+              <text x="618" y="17" font-family="Open Sans, Arial, sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.6" fill="#4a5568">SCALE</text>
+              <text x="618" y="33" font-family="Open Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#5a5a36">NTS (TBD)</text>
+
+              <text x="530" y="60" font-family="Open Sans, Arial, sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.6" fill="#4a5568">DATE</text>
+              <text x="530" y="75" font-family="Open Sans, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1a2332">[Date]</text>
+              <text x="618" y="60" font-family="Open Sans, Arial, sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.6" fill="#4a5568">REV</text>
+              <text x="618" y="75" font-family="Open Sans, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1a2332">[Rev]</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Legend Bar -->
+        <div class="legend-grid">
+          <div class="legend-item">
+            <span class="swatch swatch-wet"></span>
+            <div><strong>Wet Zone</strong><br /><span style="color: var(--slate);">Waterproof microcement (Shower + Curb)</span></div>
+          </div>
+          <div class="legend-item">
+            <span class="swatch swatch-dry"></span>
+            <div><strong>Dry Walls &amp; Ceiling</strong><br /><span style="color: var(--slate);">Walls A to D, Privacy Wall, Clg/Flr (TBD)</span></div>
+          </div>
+          <div class="legend-item">
+            <span class="swatch swatch-verify"></span>
+            <div><strong>Verify on Site</strong><br /><span style="color: var(--slate);">Zone left of shower (curb/bench/glass)</span></div>
+          </div>
+          <div class="legend-item">
+            <span class="swatch swatch-deduct"></span>
+            <div><strong>Deduction / Opening</strong><br /><span style="color: var(--slate);">Window, Entry Door, Vanity footprint</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Site Verification + Ames Laser Quick Guide -->
+      <div class="side-stack">
+        <!-- Quick Site-Check Flags -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Site-Check Verification Flags</div>
+              <div class="card-subtitle">Confirm Before Building 3D Sculta Model</div>
+            </div>
+          </div>
+          <div class="verify-body">
+            <div class="verify-row">
+              <label class="verify-label" for="verifyShowerAdj"><span class="flag-dot"></span> 1. Secondary Rectangle Left of Shower</label>
+              <span class="verify-help">If the field sketch shows a secondary zone adjacent to the shower pan, confirm what it is before coating/modeling:</span>
+              <select id="verifyShowerAdj">
+                <option value="TBD ,  verify on site">TBD ,  Verify on site</option>
+                <option value="Shower Curb (waterproof wrap)">Shower Curb (waterproof wrap)</option>
+                <option value="Built-in Shower Bench (top + front)">Built-in Shower Bench (top + front)</option>
+                <option value="Frameless Glass Return / Panel">Frameless Glass Return / Panel (no coat)</option>
+                <option value="Raised Ledge / Half-Wall">Raised Ledge / Half-Wall</option>
+              </select>
+            </div>
+
+            <div class="verify-row">
+              <div class="verify-label"><span class="flag-dot"></span> 2. Ceiling Coated in Microcement?</div>
+              <div class="radio-pills">
+                <label class="radio-pill"><input type="radio" name="optCeiling" value="TBD" checked /> TBD</label>
+                <label class="radio-pill"><input type="radio" name="optCeiling" value="Yes" /> Yes (Include SF)</label>
+                <label class="radio-pill"><input type="radio" name="optCeiling" value="No" /> No (Paint/Skip)</label>
+              </div>
+            </div>
+
+            <div class="verify-row">
+              <div class="verify-label"><span class="flag-dot"></span> 3. Main Bathroom Floor Coated?</div>
+              <span class="verify-help">Separate from the waterproof shower pan.</span>
+              <div class="radio-pills">
+                <label class="radio-pill"><input type="radio" name="optFloor" value="TBD" checked /> TBD</label>
+                <label class="radio-pill"><input type="radio" name="optFloor" value="Yes" /> Yes (Include SF)</label>
+                <label class="radio-pill"><input type="radio" name="optFloor" value="No" /> No (Tile/Skip)</label>
+              </div>
+            </div>
+
+            <div class="verify-row">
+              <div class="verify-label"><span class="flag-dot"></span> 4. Privacy Wall Height &amp; Caps</div>
+              <span class="verify-help">Both faces + west end cap always count; top cap counts if pony wall.</span>
+              <div class="radio-pills">
+                <label class="radio-pill"><input type="radio" name="optPrivacy" value="TBD" checked /> TBD</label>
+                <label class="radio-pill"><input type="radio" name="optPrivacy" value="Full Height" /> Full Height (no top cap)</label>
+                <label class="radio-pill"><input type="radio" name="optPrivacy" value="Pony Wall" /> Pony Wall (coat top cap)</label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Ames Non-Bluetooth Laser Workflow Guide -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Ames Laser Field Protocol</div>
+              <div class="card-subtitle">Non-Bluetooth Digital Measurer Workflow</div>
+            </div>
+          </div>
+          <div class="verify-body">
+            <div class="ames-banner" style="margin-bottom: 4px;">
+              <div><strong>Reference Edge Setting:</strong> Confirm LCD shows <strong>Rear Edge</strong> or <strong>Front Edge</strong> (~4 to 5&Prime; housing difference).</div>
+              <select id="amesRefEdge" aria-label="Ames laser reference edge">
+                <option value="Rear Edge">Rear Edge (against wall)</option>
+                <option value="Front Edge">Front Edge</option>
+              </select>
+            </div>
+            <ul class="callout-list">
+              <li><strong>Single shots beat area mode:</strong> Measure raw <code>W</code> and <code>H</code> separately so openings and deductions remain auditable.</li>
+              <li><strong>Input formats accepted below:</strong> Feet-inches (<code>10'6"</code>, <code>10-6</code>, <code>10ft 6in</code>), decimal feet (<code>10.5</code>), or inches (<code>126"</code>).</li>
+              <li><strong>True math conversion:</strong> <code>10'6"</code> converts to <code>10.50 ft</code> (<code>6 / 12</code>), never <code>10.6 ft</code>.</li>
+              <li><strong>Clocking rule:</strong> Stand at the entry door and shoot clockwise: <strong>Wall C &rarr; D &rarr; A &rarr; B</strong> so nothing is double-counted.</li>
+              <li><strong>Deductions stay separate:</strong> Log Window, Door, and Vanity footprint as negative line items below rather than subtracting mentally on site.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Surface Spec & 3D Next Step -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Next Step: Sculta 3D Model</div>
+              <div class="card-subtitle">Ready Once Laser Readings Drop In</div>
+            </div>
+          </div>
+          <div class="verify-body">
+            <p style="margin: 0; font-size: 12.5px; color: var(--slate);">
+              Once field Ames readings are logged and the 4 site flags above are confirmed, we&rsquo;ll plug those exact inches straight into a watertight <strong>Sculta 3D room shell</strong> (<code>box</code> / <code>cut</code> openings for window, door, vanity, privacy wall, and shower/curb) to verify net coatable SF visually and generate a client concept render.
+            </p>
+            <div style="font-size: 11.5px; color: var(--muted-forest); font-weight: 600;">
+              Recommended Systems: Meoded MC-Series / Waterproof Mineral Microcement (Wet Zone) &bull; Matching architectural trowel coat (Dry Zone)
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Bottom Full-Width Takeoff Measurement Checklist Table -->
+    <section class="card table-card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Ames Laser Takeoff Measurement Checklist</div>
+          <div class="card-subtitle">Drop raw readings in ,  Gross, Deductions &amp; Net SF compute automatically (zero fabricated numbers)</div>
+        </div>
+        <div style="font-size: 11.5px; color: var(--slate);">
+          Tip: Enter <code>9'6"</code> or <code>9.5</code> or <code>114"</code>
+        </div>
+      </div>
+
+      <!-- KPI Summary Strip -->
+      <div class="kpi-grid">
+        <div class="kpi-box wet">
+          <div class="kpi-label">Wet Zone Net SF</div>
+          <div class="kpi-value" id="kpiWet">TBD</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Dry Zone Net SF</div>
+          <div class="kpi-value" id="kpiDry">TBD</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Deductions SF</div>
+          <div class="kpi-value" id="kpiDeduct">0.00</div>
+        </div>
+        <div class="kpi-box total">
+          <div class="kpi-label">Total Est. Order SF</div>
+          <div class="kpi-value" id="kpiTotal">TBD</div>
+        </div>
+      </div>
+
+      <div id="warnBar" class="warn-bar" role="alert"></div>
+
+      <div class="table-wrap">
+        <table id="takeoffTable">
+          <thead>
+            <tr>
+              <th style="width: 24%;">Surface / Element</th>
+              <th style="width: 11%;">Zone</th>
+              <th style="width: 12%;">Length / Width</th>
+              <th style="width: 12%;">Height / Depth</th>
+              <th style="width: 11%; text-align: right;">Gross / Item SF</th>
+              <th style="width: 30%;">Field Notes / Ames Dictation</th>
+            </tr>
+          </thead>
+          <tbody id="takeoffBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Explicit Optional Waste Factor (never silently baked in) -->
+      <div class="waste-controls">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+          <strong>Optional Waste / Overage Factor:</strong>
+          <input type="number" id="wastePct" value="0" min="0" max="50" step="1" style="width: 68px;" aria-label="Waste factor percentage" />
+          <span>%</span>
+          <span style="color: var(--slate); font-size: 11.5px;">(Default 0% ,  never baked in silently. Net SF always shown separately.)</span>
+        </div>
+        <div style="font-weight: 700; color: var(--navy);" id="wasteSummaryLine">
+          Net: TBD &nbsp;|&nbsp; Overage (0%): TBD
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Official OF Brand Footer -->
+  <footer class="brand-footer">
+    <div class="brand-footer-inner">
+      <div>
+        <strong style="color: #ffffff;">Organic Finishes LLC</strong> ,  <em>paint &amp; plaster</em> &nbsp;|&nbsp;
+        <a href="https://organicfinishesllc.org" target="_blank" rel="noopener">organicfinishesllc.org</a> &nbsp;|&nbsp;
+        <a href="mailto:contact@organicfinishesllc.org">contact@organicfinishesllc.org</a> &nbsp;|&nbsp; 405-816-0750 &nbsp;|&nbsp; @organic.finishes
+      </div>
+      <div>
+        Terms: 50% upfront deposit / 50% completion (check or Zelle preferred) &bull; Custom sample board produced post-deposit
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Reusable Takeoff Rows template (adapt fixture labels to the active room sketch)
+      // ZERO fabricated numbers ,  all values start empty (TBD)
+      const TAKEOFF_ROWS = [
+        { section: 'DRY WALLS & ARCHITECTURAL ENVELOPE (CLOCKWISE FROM ENTRY)', cls: '' },
+        { id: 'wall_c', code: 'C', label: 'Wall C (South / Entry Door Wall)', zone: 'dry', type: 'dry', dim1Label: 'Width', dim2Label: 'Ceiling H', note: 'Entry door sits bottom-left; swings inward.' },
+        { id: 'wall_d', code: 'D', label: 'Wall D (West / Vanity Wall)', zone: 'dry', type: 'dry', dim1Label: 'Length', dim2Label: 'Ceiling H', note: 'Vanity centered/mid-left; deduct footprint below.' },
+        { id: 'wall_a', code: 'A', label: 'Wall A (North / Window Wall)', zone: 'dry', type: 'dry', dim1Label: 'Width', dim2Label: 'Ceiling H', note: 'Centered window; deduct opening below.' },
+        { id: 'wall_b', code: 'B', label: 'Wall B (East / Dry Portion)', zone: 'dry', type: 'dry', dim1Label: 'Length', dim2Label: 'Ceiling H', note: 'Measure full E wall or non-shower section only.' },
+
+        { section: 'PRIVACY WALL (BETWEEN SHOWER & TOILET ,  ALL COATED FACES)', cls: '' },
+        { id: 'priv_n', code: 'PW-N', label: 'Privacy Wall ,  North Face (Shower Side)', zone: 'wet', type: 'wet', dim1Label: 'Length (L)', dim2Label: 'Height (H)', note: 'Flag wet/dry depending on shower proximity.' },
+        { id: 'priv_s', code: 'PW-S', label: 'Privacy Wall ,  South Face (Toilet Side)', zone: 'dry', type: 'dry', dim1Label: 'Length (L)', dim2Label: 'Height (H)', note: 'Facing lower-right toilet zone.' },
+        { id: 'priv_end', code: 'PW-E', label: 'Privacy Wall ,  West End Cap', zone: 'dry', type: 'dry', dim1Label: 'Thick (T)', dim2Label: 'Height (H)', note: 'Vertical end return facing middle of room.' },
+        { id: 'priv_top', code: 'PW-T', label: 'Privacy Wall ,  Top Cap (If Pony Wall)', zone: 'verify', type: 'dry', dim1Label: 'Length (L)', dim2Label: 'Thick (T)', note: 'Skip if privacy wall runs full height to ceiling.' },
+
+        { section: 'WET ZONE ,  SHOWER & ADJACENT VERIFY-ON-SITE ELEMENT', cls: 'wet-div' },
+        { id: 'shwr_pan', code: 'S-P', label: 'Shower Pan Floor (Drain Bottom-Right)', zone: 'wet', type: 'wet', dim1Label: 'Length', dim2Label: 'Width', note: 'Waterproof microcement floor slope to drain.' },
+        { id: 'shwr_back', code: 'S-E', label: 'Shower East Back Wall', zone: 'wet', type: 'wet', dim1Label: 'Length', dim2Label: 'Height', note: 'Check if full ceiling height or transom gap.' },
+        { id: 'shwr_north', code: 'S-N', label: 'Shower North End Wall', zone: 'wet', type: 'wet', dim1Label: 'Width', dim2Label: 'Height', note: 'Upper shower return wall.' },
+        { id: 'shwr_south', code: 'S-S', label: 'Shower South End Wall', zone: 'wet', type: 'wet', dim1Label: 'Width', dim2Label: 'Height', note: 'Adjacent to privacy wall side.' },
+        { id: 'shwr_adj', code: '?', label: 'Left-of-Shower Element (Curb / Bench / Ledge)', zone: 'verify', type: 'wet', dim1Label: 'Length', dim2Label: 'Girth/H', note: 'VERIFY ON SITE: confirm if glass return (no coat) or curb/bench.' },
+
+        { section: 'OPTIONAL SURFACES ,  CEILING & MAIN FLOOR (CONFIRM SCOPE)', cls: '' },
+        { id: 'ceiling', code: 'CLG', label: 'Bathroom Ceiling', zone: 'dry', type: 'dry', dim1Label: 'Room L', dim2Label: 'Room W', note: 'Include only if ceiling = Yes above.' },
+        { id: 'floor', code: 'FLR', label: 'Main Bathroom Floor (Dry Zone)', zone: 'dry', type: 'dry', dim1Label: 'Room L', dim2Label: 'Room W', note: 'Exclude shower pan if also counted in S-P.' },
+
+        { section: 'DEDUCTIONS / OPENINGS (LOGGED AS NEGATIVE LINE ITEMS)', cls: 'deduct-div' },
+        { id: 'ded_win', code: 'WIN', label: 'North Window Opening (Deduct)', zone: 'deduct', type: 'deduct', dim1Label: 'Width', dim2Label: 'Height', note: 'Subtract from Wall A; note jamb depth if wrapped.' },
+        { id: 'ded_door', code: 'DR', label: 'Entry Door Opening (Deduct)', zone: 'deduct', type: 'deduct', dim1Label: 'Width', dim2Label: 'Height', note: 'Subtract from Wall C (bottom-left inward swing).' },
+        { id: 'ded_vanity', code: 'VAN', label: 'Vanity Footprint Against Wall D (Deduct)', zone: 'deduct', type: 'deduct', dim1Label: 'Width', dim2Label: 'Height', note: 'Record depth (D) in notes for 3D Sculta model.' }
+      ];
+
+      // State storage
+      const state = {
+        inputs: {},
+        notes: {}
+      };
+
+      const tbody = document.getElementById('takeoffBody');
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      /**
+       * Parses Ames Laser measurement input into decimal feet.
+       * Correctly handles:
+       *  - 10'6", 10' 6.5", 10-6, 10ft 6in  -> 10.50 (NEVER 10.6!)
+       *  - 126" or 126in                    -> 10.50
+       *  - 10.5 or 10.5ft                   -> 10.50
+       */
+      function parseFeet(raw) {
+        if (raw == null) return null;
+        const s = String(raw).trim().toLowerCase();
+        if (!s) return null;
+
+        // Feet + inches: 10'6", 10' 6.5, 10ft 6in, 10-6
+        let m = s.match(/^(\d+(?:\.\d+)?)\s*(?:'|ft\.?|-|\s+)\s*(\d+(?:\.\d+)?)\s*(?:"|in\.?)?$/);
+        if (m) {
+          const ft = parseFloat(m[1]);
+          const inches = parseFloat(m[2]);
+          if (isNaN(ft) || isNaN(inches)) return null;
+          return ft + inches / 12;
+        }
+
+        // Inches only: 126" or 126in
+        m = s.match(/^(\d+(?:\.\d+)?)\s*(?:"|in\.?)$/);
+        if (m) {
+          const inches = parseFloat(m[1]);
+          return isNaN(inches) ? null : inches / 12;
+        }
+
+        // Feet only: 10' or 10.5ft or 10.5
+        m = s.match(/^(\d+(?:\.\d+)?)\s*(?:'|ft\.?)?$/);
+        if (m) {
+          const ft = parseFloat(m[1]);
+          return isNaN(ft) ? null : ft;
+        }
+
+        return NaN; // Unrecognized format
+      }
+
+      function zoneBadgeHtml(zone) {
+        if (zone === 'wet') return '<span class="zone-pill zone-wet">Wet Zone</span>';
+        if (zone === 'dry') return '<span class="zone-pill zone-dry">Dry Zone</span>';
+        if (zone === 'verify') return '<span class="zone-pill zone-verify">Verify</span>';
+        return '<span class="zone-pill zone-deduct">Deduct</span>';
+      }
+
+      function buildTable() {
+        tbody.innerHTML = '';
+        TAKEOFF_ROWS.forEach((row) => {
+          const tr = document.createElement('tr');
+          if (row.section) {
+            tr.className = 'section-divider ' + (row.cls || '');
+            tr.innerHTML = `<td colspan="6">${row.section}</td>`;
+            tbody.appendChild(tr);
+            return;
+          }
+
+          state.inputs[row.id] = state.inputs[row.id] || { d1: '', d2: '' };
+          state.notes[row.id] = state.notes[row.id] ?? row.note;
+
+          const codeCls = row.zone === 'wet' ? 'wet' : (row.zone === 'verify' ? 'verify' : '');
+          tr.innerHTML = `
+            <td>
+              <span class="surface-code ${codeCls}">${row.code}</span>
+              <strong>${row.label}</strong>
+            </td>
+            <td>${zoneBadgeHtml(row.zone)}</td>
+            <td>
+              <input type="text" class="dim-input" data-id="${row.id}" data-field="d1" placeholder="${row.dim1Label} TBD" aria-label="${row.label} ${row.dim1Label}" />
+            </td>
+            <td>
+              <input type="text" class="dim-input" data-id="${row.id}" data-field="d2" placeholder="${row.dim2Label} TBD" aria-label="${row.label} ${row.dim2Label}" />
+            </td>
+            <td class="sf-cell tbd" id="sf_${row.id}">TBD</td>
+            <td>
+              <input type="text" class="note-input" data-note-id="${row.id}" value="${state.notes[row.id].replace(/"/g, '&quot;')}" aria-label="${row.label} notes" />
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        tbody.querySelectorAll('.dim-input').forEach((inp) => {
+          inp.addEventListener('input', (e) => {
+            const id = e.target.dataset.id;
+            const field = e.target.dataset.field;
+            state.inputs[id][field] = e.target.value;
+            recalculate();
+          });
+        });
+
+        tbody.querySelectorAll('.note-input').forEach((inp) => {
+          inp.addEventListener('input', (e) => {
+            state.notes[e.target.dataset.noteId] = e.target.value;
+          });
+        });
+      }
+
+      function getRadioVal(name) {
+        const el = document.querySelector(`input[name="${name}"]:checked`);
+        return el ? el.value : 'TBD';
+      }
+
+      function updateSvgFromState() {
+        const liveOn = document.getElementById('togLiveDims').checked;
+
+        // Layer toggles
+        document.getElementById('svgLayerGrid').style.display = document.getElementById('togGrid').checked ? '' : 'none';
+        document.getElementById('svgLayerZones').style.display = document.getElementById('togZones').checked ? '' : 'none';
+        document.getElementById('svgLayerDims').style.display = document.getElementById('togDims').checked ? '' : 'none';
+        document.getElementById('svgLayerCallouts').style.display = document.getElementById('togCallouts').checked ? '' : 'none';
+
+        // Site checks reflected on blueprint
+        const adjVal = document.getElementById('verifyShowerAdj').value;
+        const clgVal = getRadioVal('optCeiling');
+        const flrVal = getRadioVal('optFloor');
+        const prvVal = getRadioVal('optPrivacy');
+
+        document.getElementById('svgVerify1Text').textContent = adjVal.length > 26 ? adjVal.slice(0, 26) + '…' : adjVal;
+        document.getElementById('svgCheckCeiling').textContent = `• Ceiling Coated: ${clgVal}`;
+        document.getElementById('svgCheckFloor').textContent = `• Floor Coated: ${flrVal}`;
+        document.getElementById('svgCheckPrivacy').textContent = `• Privacy Wall: ${prvVal}`;
+
+        // Live dimension overlays
+        const pick = (id, field) => (liveOn && state.inputs[id] && state.inputs[id][field].trim()) ? state.inputs[id][field].trim() : null;
+
+        const roomW = pick('wall_a', 'd1') || pick('wall_c', 'd1') || pick('ceiling', 'd2');
+        const roomL = pick('wall_d', 'd1') || pick('wall_b', 'd1') || pick('ceiling', 'd1');
+        const ceilH = pick('wall_a', 'd2') || pick('wall_d', 'd2') || pick('wall_c', 'd2');
+
+        document.getElementById('svgDimRoomW').textContent = `Room W = ${roomW || '[___]'}`;
+        document.getElementById('svgDimRoomL').textContent = `Room L = ${roomL || '[___]'}`;
+        document.getElementById('svgDimCeiling').textContent = `Ceiling H = ${ceilH || '[___]'}`;
+
+        const winW = pick('ded_win', 'd1');
+        const winH = pick('ded_win', 'd2');
+        document.getElementById('svgDimWindow').textContent = (winW || winH) ? `Window ${winW || '___'}×${winH || '___'}` : 'Window W×H = [___]';
+
+        const drW = pick('ded_door', 'd1');
+        const drH = pick('ded_door', 'd2');
+        document.getElementById('svgDimDoor').textContent = (drW || drH) ? `Door ${drW || '___'}×${drH || '___'}` : 'Door W×H = [___]';
+
+        const shL = pick('shwr_pan', 'd1');
+        const shW = pick('shwr_pan', 'd2');
+        const shH = pick('shwr_back', 'd2');
+        document.getElementById('svgLabelShower').textContent = (shL || shW || shH)
+          ? `${shL || '___'}×${shW || '___'}×${shH || '___'}`
+          : 'L×W×H = [___]';
+
+        const vanW = pick('ded_vanity', 'd1');
+        const vanH = pick('ded_vanity', 'd2');
+        document.getElementById('svgLabelVanity').textContent = (vanW || vanH)
+          ? `W×H = ${vanW || '___'}×${vanH || '___'}`
+          : 'W×D×H = [___]';
+
+        const prL = pick('priv_n', 'd1') || pick('priv_s', 'd1');
+        const prT = pick('priv_end', 'd1') || pick('priv_top', 'd2');
+        const prH = pick('priv_n', 'd2') || pick('priv_s', 'd2');
+        document.getElementById('svgLabelPrivacy').textContent = (prL || prT || prH)
+          ? `L×T×H = ${prL || '___'}×${prT || '___'}×${prH || '___'}`
+          : 'L×T×H = [___] (+ end & top caps)';
+      }
+
+      function recalculate() {
+        let wetGross = 0;
+        let dryGross = 0;
+        let deductTotal = 0;
+        let anyEntered = false;
+        let anyWet = false;
+        let anyDry = false;
+        const warnings = [];
+
+        const clgOpt = getRadioVal('optCeiling');
+        const flrOpt = getRadioVal('optFloor');
+        const prvOpt = getRadioVal('optPrivacy');
+
+        TAKEOFF_ROWS.forEach((row) => {
+          if (row.section) return;
+          const cell = document.getElementById('sf_' + row.id);
+          const inp1 = tbody.querySelector(`.dim-input[data-id="${row.id}"][data-field="d1"]`);
+          const inp2 = tbody.querySelector(`.dim-input[data-id="${row.id}"][data-field="d2"]`);
+
+          inp1.classList.remove('warn');
+          inp2.classList.remove('warn');
+
+          const raw1 = state.inputs[row.id].d1;
+          const raw2 = state.inputs[row.id].d2;
+          const f1 = parseFeet(raw1);
+          const f2 = parseFeet(raw2);
+
+          if (Number.isNaN(f1)) {
+            inp1.classList.add('warn');
+            warnings.push(`Unrecognized format in ${row.code} (${raw1}). Use e.g. 10'6", 10.5, or 126".`);
+          }
+          if (Number.isNaN(f2)) {
+            inp2.classList.add('warn');
+            warnings.push(`Unrecognized format in ${row.code} (${raw2}). Use e.g. 8'0", 8.0, or 96".`);
+          }
+
+          // Plausibility check for a residential bathroom (> 30 ft flags likely typo)
+          if (f1 !== null && !Number.isNaN(f1) && f1 > 30) {
+            inp1.classList.add('warn');
+            warnings.push(`Re-check ${row.code} (${raw1} = ${f1.toFixed(2)} ft) ,  unusually large for a bathroom.`);
+          }
+          if (f2 !== null && !Number.isNaN(f2) && f2 > 30) {
+            inp2.classList.add('warn');
+            warnings.push(`Re-check ${row.code} (${raw2} = ${f2.toFixed(2)} ft) ,  unusually large for a bathroom.`);
+          }
+
+          if (f1 === null || f2 === null || Number.isNaN(f1) || Number.isNaN(f2)) {
+            cell.textContent = 'TBD';
+            cell.className = 'sf-cell tbd';
+            return;
+          }
+
+          const sf = f1 * f2;
+          anyEntered = true;
+
+          // Respect optional toggles
+          const skipped =
+            (row.id === 'ceiling' && clgOpt === 'No') ||
+            (row.id === 'floor' && flrOpt === 'No') ||
+            (row.id === 'priv_top' && prvOpt === 'Full Height');
+
+          if (skipped) {
+            cell.textContent = `${sf.toFixed(2)} (Skip)`;
+            cell.className = 'sf-cell tbd';
+            return;
+          }
+
+          if (row.type === 'deduct') {
+            deductTotal += sf;
+            cell.textContent = `−${sf.toFixed(2)} SF`;
+            cell.className = 'sf-cell deduct';
+          } else if (row.type === 'wet') {
+            wetGross += sf;
+            anyWet = true;
+            cell.textContent = `${sf.toFixed(2)} SF`;
+            cell.className = 'sf-cell';
+          } else {
+            dryGross += sf;
+            anyDry = true;
+            cell.textContent = `${sf.toFixed(2)} SF`;
+            cell.className = 'sf-cell';
+          }
+        });
+
+        const dryNet = Math.max(0, dryGross - deductTotal);
+        const totalNet = wetGross + dryNet;
+        const wastePct = Math.max(0, Math.min(50, parseFloat(document.getElementById('wastePct').value) || 0));
+        const overageSF = totalNet * (wastePct / 100);
+        const totalOrderSF = totalNet + overageSF;
+
+        document.getElementById('kpiWet').textContent = anyWet ? `${wetGross.toFixed(1)} SF` : 'TBD';
+        document.getElementById('kpiDry').textContent = anyDry ? `${dryNet.toFixed(1)} SF` : 'TBD';
+        document.getElementById('kpiDeduct').textContent = deductTotal > 0 ? `−${deductTotal.toFixed(1)} SF` : '0.0 SF';
+        document.getElementById('kpiTotal').textContent = anyEntered ? `${totalOrderSF.toFixed(1)} SF` : 'TBD';
+
+        document.getElementById('wasteSummaryLine').textContent = anyEntered
+          ? `Net: ${totalNet.toFixed(2)} SF  |  Overage (${wastePct}%): +${overageSF.toFixed(2)} SF  |  Final: ${totalOrderSF.toFixed(2)} SF`
+          : `Net: TBD  |  Overage (${wastePct}%): TBD`;
+
+        const warnBar = document.getElementById('warnBar');
+        if (warnings.length) {
+          warnBar.textContent = 'Check input: ' + warnings[0] + (warnings.length > 1 ? ` (+${warnings.length - 1} more)` : '');
+          warnBar.classList.add('visible');
+        } else {
+          warnBar.classList.remove('visible');
+        }
+
+        updateSvgFromState();
+      }
+
+      // Download Clean Standalone SVG
+      function downloadSvg() {
+        const svgEl = document.getElementById('blueprintSvg');
+        const serializer = new XMLSerializer();
+        let source = serializer.serializeToString(svgEl);
+        if (!source.match(/^<svg[^>]+xmlns="http:\/\/www\.w3\.org\/2000\/svg"/)) {
+          source = source.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
+        }
+        source = '<?xml version="1.0" standalone="no"?>\r\n' + source;
+        const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'OF_Template_Room_Blueprint.svg';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Downloaded clean SVG blueprint.');
+      }
+
+      // Copy paste-ready OF Studio Manager takeoff summary
+      function copySummary() {
+        const lines = [
+          'ORGANIC FINISHES LLC ,  AMES LASER TAKEOFF SUMMARY',
+          'Project: [Client Name] ,  [Project / Room Name] (Microcement Scope)',
+          `Ames Ref Edge: ${document.getElementById('amesRefEdge').value}`,
+          `Verify #1 (Left of Shower): ${document.getElementById('verifyShowerAdj').value}`,
+          `Ceiling Coated: ${getRadioVal('optCeiling')} | Floor Coated: ${getRadioVal('optFloor')} | Privacy Wall: ${getRadioVal('optPrivacy')}`,
+          '---'
+        ];
+
+        TAKEOFF_ROWS.forEach((row) => {
+          if (row.section) return;
+          const d1 = state.inputs[row.id].d1.trim() || 'TBD';
+          const d2 = state.inputs[row.id].d2.trim() || 'TBD';
+          const sf = document.getElementById('sf_' + row.id).textContent;
+          lines.push(`[${row.code}] ${row.label}: ${d1} x ${d2} = ${sf}`);
+        });
+
+        lines.push('---');
+        lines.push(`Wet Zone Net: ${document.getElementById('kpiWet').textContent}`);
+        lines.push(`Dry Zone Net: ${document.getElementById('kpiDry').textContent}`);
+        lines.push(`Deductions: ${document.getElementById('kpiDeduct').textContent}`);
+        lines.push(`Total (${document.getElementById('wastePct').value}% waste): ${document.getElementById('kpiTotal').textContent}`);
+
+        const text = lines.join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast('Copied OF Studio Manager takeoff summary.'))
+            .catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied OF Studio Manager takeoff summary.');
+        } catch (err) {
+          showToast('Copy failed ,  please select and copy manually.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function resetAll() {
+        TAKEOFF_ROWS.forEach((row) => {
+          if (row.section) return;
+          state.inputs[row.id] = { d1: '', d2: '' };
+        });
+        tbody.querySelectorAll('.dim-input').forEach((inp) => { inp.value = ''; });
+        document.getElementById('wastePct').value = '0';
+        document.getElementById('verifyShowerAdj').selectedIndex = 0;
+        document.querySelector('input[name="optCeiling"][value="TBD"]').checked = true;
+        document.querySelector('input[name="optFloor"][value="TBD"]').checked = true;
+        document.querySelector('input[name="optPrivacy"][value="TBD"]').checked = true;
+        recalculate();
+        showToast('Cleared all measurement inputs back to TBD.');
+      }
+
+      // Wire controls
+      document.getElementById('btnDownloadSvg').addEventListener('click', downloadSvg);
+      document.getElementById('btnCopySummary').addEventListener('click', copySummary);
+      document.getElementById('btnPrint').addEventListener('click', () => window.print());
+      document.getElementById('btnReset').addEventListener('click', resetAll);
+      document.getElementById('wastePct').addEventListener('input', recalculate);
+      document.getElementById('verifyShowerAdj').addEventListener('change', recalculate);
+
+      ['togGrid', 'togZones', 'togDims', 'togCallouts', 'togLiveDims'].forEach((id) => {
+        document.getElementById(id).addEventListener('change', updateSvgFromState);
+      });
+
+      ['optCeiling', 'optFloor', 'optPrivacy'].forEach((name) => {
+        document.querySelectorAll(`input[name="${name}"]`).forEach((r) => {
+          r.addEventListener('change', recalculate);
+        });
+      });
+
+      // Init
+      buildTable();
+      recalculate();
+    })();
+  </script>
+</body>
+</html>
