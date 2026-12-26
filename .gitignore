@@ -1,0 +1,15 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies & build caches
+node_modules/
+.cache/
+dist/
+build/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.log
